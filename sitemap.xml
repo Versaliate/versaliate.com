@@ -1100,4 +1100,8 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.versaliate.com/pt-br/codex-vorysken.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.versaliate.com/en/codex-vorysken.html" />
   </url>
+  <url>
+    <loc>https://www.versaliate.com/privacy/versaldria-demo/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
 </urlset>
