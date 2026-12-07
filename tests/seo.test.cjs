@@ -64,6 +64,11 @@ test('every page declares one existing canonical in the same language', () => {
 
 test('hreflang groups are reciprocal and point only to canonical pages', () => {
   for (const [url, page] of pages) {
+    // The Versaldria Demo privacy policy contains German and English on one URL.
+    if (url === `${origin}/privacy/versaldria-demo/`) {
+      assert.deepEqual(page.alternates, {}, url);
+      continue;
+    }
     assert.deepEqual(Object.keys(page.alternates).sort(), ['de', 'en', 'es', 'fr', 'pt-BR', 'x-default'], url);
     assert.equal(page.alternates[page.language], page.canonicals[0], url);
     for (const [language, target] of Object.entries(page.alternates)) {
