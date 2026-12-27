@@ -1,0 +1,80 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const test = require('node:test');
+const root = path.resolve(__dirname,'..');
+const read = file=>fs.readFileSync(path.join(root,file));
+const hash = b=>crypto.createHash('sha256').update(b).digest('hex');
+const json = read('assets/catalog/catalog.json').toString();
+const c = JSON.parse(json);
+const languages = ['de','en','fr','es','pt'];
+const index = [...c.items,...c.materials];
+const pages = ['','de/','es/','fr/','pt-br/','en/'];
+test('development release has a full multilingual catalogue, separate from player saves',()=>{
+  assert.equal(c.schema,1);
+  assert.equal(c.status,'development');
+  assert.doesNotMatch(json,/file:\/\/|[a-z]:[\\/]|localhost|\.codex|\.unity|[\/\\]users[\/\\]/i);
+  const ids=new Set();
+  for(const [k,count] of Object.entries(c.counts)){
+    assert.equal(c[k].length,count);
+    for(const v of c[k]){
+      assert(!ids.has(v.id),v.id); ids.add(v.id);
+      for(const lang of languages)assert(v.name[lang].trim(),v.id+' '+lang);
+      assert(v.era>=1&&v.era<=8);
+    }
+  }
+  assert.equal(c.quests.length,139);
+  assert.equal(c.quests.filter(r=>r.branch!=='trap').length,135);
+  assert.equal(c.quests.filter(r=>r.branch!=='fishing').length,135);
+  assert.equal(c.quests.filter(r=>r.era===8).length,10);
+  assert.equal(c.items.length,1519);
+  assert.equal(c.materials.length,34);
+  assert.equal(c.recipes.length,1494);
+  for (const r of c.projects)assert.ok(ids.has(r.after));
+  for (const r of c.quests)if(r.related)assert.ok(ids.has(r.related));
+});
+test('ingredients, products and energy resolve to known records',()=>{
+  const refs=new Set([...index.map(r=>r.id),'Makavyr','Ektiven','Tervyss']);
+  for(const r of c.recipes){
+    assert(r.outputs.length);
+    for(const x of [...r.inputs,...r.outputs]){
+      assert(refs.has(x.id),r.id+' '+x.id);
+      assert(x.qty>0 && x.unit);
+    }
+    assert(r.stationName);
+  }
+});
+test('original PNGs match content addresses, no private export report',()=>{
+  const icons=new Set();
+  for(const obj of index) assert(obj.icon,obj.id);
+  for(const key of Object.keys(c.counts))for(const obj of c[key])for(const p of [obj.icon,obj.portrait])if(p)icons.add(p);
+  for(const name of icons){
+    const data=read('assets/catalog/'+name);
+    assert.equal(data.readUInt32BE(),0x89504e47);
+    assert.equal('icons/'+hash(data).slice(0,24)+'.png',name);
+  }
+  const dir=path.join(root,'assets/catalog');
+  assert.deepEqual(fs.readdirSync(dir).sort(),['catalog.json','icons']);
+  assert.equal(icons.size,fs.readdirSync(path.join(dir,'icons')).length);
+  assert(!fs.existsSync(dir+'.validation.json'));
+});
+test('all landing pages link the same two editions, distinct from archive and public build',()=>{
+  const pdf = file=>read('assets/papers/'+file+'.pdf');
+  assert.equal(hash(pdf('versalox-1.0-en-2026-10-11')),'32bacc4d0dbe3a16f3fe36e6aca0b9550b38591a45e9df1f38a6c0fe19732e85');
+  for(const l of pages)for(const page of ['index','development','codex']){
+    if(l==='en/'&&page==='development')continue;
+    const s=read(l+page+'.html').toString();
+    assert.match(s,/0\.0\.2/);
+    assert.match(s,/versalox-technical-reference\.pdf/);
+    assert.match(s,/versalox-game-and-systems-reference\.pdf/);
+    assert.match(s,/versalox-1\.0-en-2026-10-11\.pdf/);
+    assert.equal((s.match(/id="system-paper"/g)||[]).length,1);
+    if(page==='development') assert.equal((s.match(/<details id="era-/g)||[]).length,14);
+    if(page!=='codex') assert.equal((s.match(/data-shot /g)||[]).length,9);
+    if(page==='codex') {
+      assert.match(s,/id="catalog"/);
+      assert.match(s,/id="codex-library"/);
+    }
+  }
+});

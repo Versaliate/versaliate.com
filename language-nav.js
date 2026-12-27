@@ -10,6 +10,15 @@
     } catch {
       // Language navigation works even when browser storage is unavailable.
     }
-    window.location.assign(destination);
+    const anchor = location.hash;
+    const keep = /^#(catalog(\?.*)?|roadmap|era-\d+|veloris|system-paper|codex-library)$/.test(anchor);
+    // A station filter uses a translated display name. Keep invariant IDs and remove this filter.
+    if (anchor.startsWith('#catalog?')) {
+      const query = new URLSearchParams(anchor.slice(9));
+      query.delete('station');
+      window.location.assign(destination + '#catalog?' + query.toString());
+    } else {
+      window.location.assign(destination + (keep ? anchor : ''));
+    }
   });
 })();

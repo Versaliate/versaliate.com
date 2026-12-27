@@ -1,0 +1,94 @@
+/* Versalox publishing surfaces. Reuse the site's shell and colour system. */
+.vx-show,.vx-road,.vx-catalog {padding-block:clamp(3rem,6vw,5.5rem); border-bottom:1px solid var(--line)}
+.vx-show h2,.vx-road h2,.vx-catalog h2 {font-size:clamp(2rem,4.3vw,3.85rem);overflow-wrap:anywhere}
+.vx-lead,.vx-stories {display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,4vw,3rem);align-items:start}
+.vx-stories {padding-top:4rem}
+.vx-stories article {border-top:2px solid var(--leaf);padding-top:1.5rem}
+.vx-stories h3 {font-size:1.6rem;letter-spacing:-.02em}
+.vx-road>p:not(.kicker),.vx-catalog>p:not(.kicker),.vx-lead>p,.vx-stories p {max-width:74ch;color:#c2c9bb}
+.vx-archive summary,.vx-road summary {cursor:pointer}
+.vx-archive div,.vx-shortcuts,.vx-source {display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin:1rem 0 1.6rem}
+.vx-archive div a,.vx-shortcuts a,.vx-source a,.vx-view figcaption a {color:#c8e5a8;text-underline-offset:4px;font-weight:600}
+.vx-view {display:grid;grid-template-columns:minmax(0,1fr) minmax(215px,24%);gap:1.6rem;margin-top:1.3rem}
+.vx-view figure {margin:0;align-self:start;border:1px solid var(--line);background:var(--ink)}
+.vx-view img {width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.vx-view figcaption {font-size:.92rem;padding:.8rem 1.2rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.vx-gallery-links {display:flex;flex-direction:column;counter-reset:shot}
+.vx-gallery-links a {display:flex;gap:1.2rem;align-items:center;flex:1;padding:.56rem .9rem;text-decoration:none;font-size:.96rem;border-bottom:1px solid var(--line);counter-increment:shot}
+.vx-gallery-links a:before {content:counter(shot,decimal-leading-zero);font:600 .85rem monospace;opacity:.75;white-space:nowrap;flex:none}
+.vx-gallery-links a:hover,.vx-route summary:hover,.vx-tabs button:hover {background:#293c30}
+.vx-gallery-links a[aria-current=true],.vx-tabs button[aria-pressed=true],.vx-pages button:hover:enabled {background:#bdd593;color:#152319}
+.vx-route details {border-block-end:1px solid var(--line)}
+.vx-route summary {display:flex;align-items:center;gap:1rem;list-style:none;padding:1rem .5rem}
+.vx-route summary::-webkit-details-marker {display:none}
+.vx-route summary b {flex:0 0 5rem;color:#bfde9c;font:600 .91rem ui-monospace,monospace}
+.vx-route [data-track="2"] summary b {color:#f2b97e}
+.vx-route strong {font-size:clamp(1rem,2vw,1.35rem);overflow-wrap:anywhere}
+.vx-route summary:after {content:"+";margin-left:auto;font-size:1.25rem}
+.vx-route details[open] summary:after {content:"−"}
+.vx-route details p {margin:0 1.5rem 1.25rem 6.5rem;max-width:65ch;color:#c3cdc4}
+.vx-route>p {font-weight:bold;text-transform:uppercase;letter-spacing:.14em;font-size:.79rem;padding-top:1.3rem;color:var(--sand-soft)}
+.vx-route {margin-bottom:2rem}
+.vx-tabs:not([hidden]),.vx-pages,.vx-query {display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:1.65rem 0 1rem}
+.vx-catalog select,.vx-catalog input,.vx-tabs button,.vx-pages button,.vx-close,.vx-go {font:inherit;color:inherit;border:1px solid #596858;background:var(--forest);border-radius:6px;padding:.65rem .9rem;min-height:44px}
+.vx-catalog button,.vx-catalog select,.vx-tabs button {cursor:pointer}
+.vx-tabs button {font-weight:620;font-size:.93rem}
+.vx-catalog input {flex:2 1 14rem;min-width:0;background:#0a110d}
+.vx-catalog input::placeholder {color:#a7b3a8}
+.vx-query select {max-width:100%;flex:1 1 10rem}
+.vx-query {margin:.75rem 0}
+.vx-query button {font:inherit;font-size:.9rem;color:#c8e5a8;border:1px solid #596858;background:transparent;min-height:44px;border-radius:6px;padding:.65rem .85rem}
+.vx-query button:hover {background:#293c30}
+.vx-tabs {align-items:stretch}
+.vx-total {scroll-margin-top:1rem}
+.vx-archive summary {color:#c6e2a7}
+.vx-list {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+.vx-tile {background:linear-gradient(120deg,#1e3126,#152119);border:1px solid #36473a;border-radius:.6rem;display:flex;align-items:center;gap:.78rem;padding:1rem;text-align:left;color:inherit;font:inherit;min-height:104px}
+.vx-tile:hover,.vx-go:hover,.vx-close:hover {border-color:var(--leaf);background:#273b2c}
+.vx-tile img,.vx-large,.vx-go img {object-fit:contain;image-rendering:pixelated;background:radial-gradient(ellipse,#3b4b37,#17281e);border-radius:6px}
+.vx-tile img {height:60px;width:60px;flex:none}
+.vx-tile strong,.vx-tile span {display:block;overflow-wrap:anywhere;font-size:.98rem;line-height:1.32}
+.vx-tile small {display:block;color:#b9d998;font-size:.78rem;margin:0 0 .3rem}
+.vx-tile em {display:block;color:var(--sand-soft);font-size:.79rem;line-height:1.3;font-style:normal;margin-top:.4rem}
+.vx-pages {justify-content:center;gap:1rem}
+.vx-pages button:disabled {opacity:.4;cursor:default}
+.vx-total {color:#abbcab;font-size:.93rem;min-height:1.5em;margin:0}
+.vx-dialog {width:min(92vw,740px);padding:0;max-height:88dvh;background:var(--deep);color:var(--sand);border:1px solid #607860;border-radius:12px;overscroll-behavior:contain;box-shadow:var(--shadow)}
+.vx-dialog::backdrop {background:rgba(3,8,5,.81)}
+body:has(.vx-dialog[open]) {overflow:hidden}
+.vx-bar,.vx-ref {display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.vx-ref {padding:.8rem 0;border-top:1px solid var(--line);margin:0}
+.vx-ref dt {color:#b0c3af;min-width:33%}
+.vx-ref dd {margin:0}
+.vx-bar {position:sticky;top:0;background:#1a291f;z-index:1;justify-content:space-between;padding:.7rem 1rem;border-bottom:1px solid var(--line)}
+.vx-close {font-size:1.3rem;line-height:1}
+.vx-body {padding:clamp(1rem,4vw,2rem);overflow-wrap:anywhere}
+.vx-body h3 {font-size:clamp(1.5rem,3.6vw,2.2rem);margin:0 0 .9rem}
+.vx-body h4 {margin:1.4rem 0 .55rem;color:#c9de9d}
+.vx-body p {white-space:pre-line;color:#d6d9c9;margin-bottom:1rem}
+.vx-large {display:block;width:168px;height:168px;margin-bottom:1.25rem}
+.vx-go {display:inline-flex;align-items:center;gap:.45rem;text-align:left;margin:0 .35rem .35rem 0;max-width:100%;overflow-wrap:anywhere}
+.vx-go img {width:36px;height:36px;flex:none}
+.vx-catalog {scroll-margin-top:1rem}
+.vx-show a:focus-visible,.vx-catalog :focus-visible,.vx-road :focus-visible {outline:3px solid var(--ember);outline-offset:3px}
+@media(max-width:1100px){.vx-list {grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:870px){
+ .vx-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vx-view,.vx-lead {grid-template-columns:1fr;gap:.7rem}
+ .vx-gallery-links {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .vx-gallery-links a {padding:.5rem;gap:.45rem;overflow-wrap:anywhere}
+}
+@media(max-width:620px){
+ .vx-stories,.vx-list {grid-template-columns:1fr}
+ .vx-gallery-links {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vx-gallery-links a {font-size:.87rem;padding:.55rem .3rem}
+ .vx-route summary b {flex-basis:3.8rem}
+ .vx-route details p {margin:0 .6rem 1.5rem}
+ .vx-tabs button,.vx-pages button {flex:1;font-size:.85rem;padding:.6rem}
+ .vx-tile {padding:.72rem;min-height:80px}
+ .vx-dialog {max-height:93dvh}
+ .vx-bar {gap:.4rem}
+ .vx-ref {display:block}
+ .vx-catalog select {flex-basis:8rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
