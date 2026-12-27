@@ -16,7 +16,7 @@
   <link rel="alternate" hreflang="pt-BR" href="https://www.versaliate.com/pt-br/" />
   <link rel="alternate" hreflang="x-default" href="https://www.versaliate.com/" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="preload" href="/assets/gallery-settlement.webp" as="image" type="image/webp" />
+  <link rel="preload" href="/assets/veloris/Vista-Birch.webp" as="image" type="image/webp" />
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/development.css" />
 
@@ -25,11 +25,11 @@
   <meta property="og:title" content="Versaliate | Unabhängige Spiele — Versalox" />
   <meta property="og:description" content="Spiele Versalox Prototype 0.0.2 für Windows: überleben, Materialien verarbeiten und eine Siedlung aufbauen in Era 1 und 2. Solo entwickelt in der Schweiz." />
   <meta property="og:url" content="https://www.versaliate.com/de/" />
-  <meta property="og:image" content="https://www.versaliate.com/assets/og-versaliate.jpg" />
+  <meta property="og:image" content="https://www.versaliate.com/assets/veloris/Vista-Birch.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Versaliate | Unabhängige Spiele — Versalox" />
   <meta name="twitter:description" content="Spiele Versalox Prototype 0.0.2 für Windows: überleben, Materialien verarbeiten und eine Siedlung aufbauen in Era 1 und 2. Solo entwickelt in der Schweiz." />
-  <meta name="twitter:image" content="https://www.versaliate.com/assets/og-versaliate.jpg" />
+  <meta name="twitter:image" content="https://www.versaliate.com/assets/veloris/Vista-Birch.webp" />
 
   <script type="application/ld+json">
   {
@@ -46,7 +46,7 @@
   }
   </script>
   <link rel="stylesheet" href="/paper.css" />
-    <!-- vx-start --><link rel="stylesheet" href="/publication.css" /><!-- vx-end --></head>
+    <!-- vx-start --><link rel="stylesheet" href="/publication.css" /><link rel="stylesheet" href="/library.css" /><!-- vx-end --></head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Zum Inhalt springen</a>
 
@@ -57,7 +57,7 @@
       <a href="#prototype" data-i18n="navPrototype">Prototype 0.0.2</a>
       <a href="#development">Entwicklung</a>
       <a href="#about" data-i18n="navAbout">Über Versaliate</a>
-    </nav>
+    <!-- vx-start --><a class="vx-nav-books" href="#system-paper">Spiel und Technik</a><!-- vx-end --></nav>
     <div class="header-actions">
       <a class="codex-launch" href="/de/codex.html" data-i18n="navCodex">Kodex</a>
       <label class="language-picker">
@@ -75,12 +75,12 @@
         <div class="hero-copy-block">
         <p class="eyebrow" data-i18n="heroEyebrow">Solo entwickelt in der Schweiz</p>
         <img class="versalox-logo" src="/assets/versalox-logo.png" alt="Versalox" width="2048" height="544" />
-        <h1 id="hero-title" data-i18n="heroTitle">Vom ersten Lager zum eigenen Produktionsnetz.</h1>
-        <p class="hero-copy" data-i18n="heroCopy">Erkunde eine veränderbare Voxelwelt, verarbeite Rohstoffe und baue deine Siedlung auf. Versalox wächst weiter: mit Maschinen, Energienetzen und selbst programmierten Abläufen.</p>
+        <h1 id="hero-title">Dein erstes Beil. Deine eigene Fabrik.</h1>
+        <p class="hero-copy">Such dir ein Stück Flussufer auf Veloris. Spalte Holz, lerne ein Handwerk und gib dein Wissen an Maschinen weiter. Mit jedem Schritt veränderst du deine Welt.</p>
         <p class="hero-specs">Windows · Einzelspieler · 5 Sprachen</p>
         <div class="hero-actions">
           <a class="button button-primary" href="https://versaliate.itch.io/versalox" target="_blank" rel="noopener" data-i18n="playPrototype">Prototype 0.0.2 spielen</a>
-          <a class="button button-ghost" href="#system-paper">Paper 2.0 lesen ↓</a>
+          <a class="button button-ghost" href="#system-paper">Versalox-Bibliothek ↓</a>
         </div>
         <a class="status-strip" href="#development">
           <span class="status-dot" aria-hidden="true"></span>
@@ -88,10 +88,7 @@
           <span aria-hidden="true">↓</span>
         </a>
         </div>
-        <figure class="hero-screenshot">
-          <img src="/assets/gallery-settlement.webp" alt="Einblick in Versalox · Anbau, Wege und ein erstes Lager" width="1800" height="1013" fetchpriority="high" />
-          <figcaption>Einblick in Versalox · Anbau, Wege und ein erstes Lager</figcaption>
-        </figure>
+        <figure class="hero-screenshot"><img src="/assets/veloris/Vista-Birch.webp" alt="Über dem Fluss · Veloris" width="1920" height="1080" fetchpriority="high"><figcaption><a href="#veloris">Veloris &nbsp; / &nbsp; Über dem Fluss &nbsp; ↘</a></figcaption></figure>
       </div>
       <div class="hero-edge" aria-hidden="true"></div>
     </section>
@@ -135,11 +132,44 @@
         </article>
       </div>
     </section>
-
-    <section class="section prototype-section" id="prototype" aria-labelledby="prototype-title">
+    <!-- vx-start --><section class="vx-journey shell" id="journey" aria-labelledby="route-title">
+      <div class="vx-lead"><div><p class="kicker">Entwicklungsversion · Era 01–08</p><h2 id="route-title">Acht Eras, acht Gegenstände</h2></div><p>Wähle einen Gegenstand und verfolge im Kodex seine Rezepte bis zu den Zutaten. Oder springe direkt zu den Zielen einer Era.</p></div>
+      <div class="vx-steps"><article class="vx-step">
+        <div><small>Era 01</small><h3>Der erste Aufstieg</h3></div>
+        <p>Finde Wasser, fertige dein erstes Werkzeug und entscheide dich für Angel oder Falle.</p>
+        <a class="vx-item" href="/de/codex.html#catalog?view=items&amp;id=era1.resource.plantfiber"><img loading="lazy" alt="" src="/assets/catalog/icons/f16b2954e0c2dc606a32fa80.png" width="48" height="48">Pflanzenfaser ↗</a>
+        <a class="vx-goals" href="/de/codex.html#catalog?view=quests&amp;era=1">Ziele ↗</a></article><article class="vx-step">
+        <div><small>Era 02</small><h3>Der Werkhof</h3></div>
+        <p>Spalte Holz, brenne Ton und gib deinem ersten Siedlungsstein einen Namen.</p>
+        <a class="vx-item" href="/de/codex.html#catalog?view=items&amp;id=era2.craftable.settlement_marker"><img loading="lazy" alt="" src="/assets/catalog/icons/bcbb0bc845e4c536debf62d1.png" width="48" height="48">Siedlungsstein ↗</a>
+        <a class="vx-goals" href="/de/codex.html#catalog?view=quests&amp;era=2">Ziele ↗</a></article><article class="vx-step">
+        <div><small>Era 03</small><h3>Feuer und Mineral</h3></div>
+        <p>Trenne Kupfererz in Konzentrat und Steinstaub. Schmilz das Konzentrat und giesse einen Barren.</p>
+        <a class="vx-item" href="/de/codex.html#catalog?view=items&amp;id=era3.resource.simplenium_ingot"><img loading="lazy" alt="" src="/assets/catalog/icons/188f2e547493268fc7d2b4a6.png" width="48" height="48">Kupferbarren ↗</a>
+        <a class="vx-goals" href="/de/codex.html#catalog?view=quests&amp;era=3">Ziele ↗</a></article><article class="vx-step">
+        <div><small>Era 04</small><h3>Kultivierung</h3></div>
+        <p>Ernte Wildgerste, bewässere ein Feld und lege Saatgut für die nächste Ernte zurück. Beginne mit der Tierhaltung.</p>
+        <a class="vx-item" href="/de/codex.html#catalog?view=items&amp;id=era4.resource.velkorn"><img loading="lazy" alt="" src="/assets/catalog/icons/e8286229570945124a9db68d.png" width="48" height="48">Gerstenkorn ↗</a>
+        <a class="vx-goals" href="/de/codex.html#catalog?view=quests&amp;era=4">Ziele ↗</a></article><article class="vx-step">
+        <div><small>Era 05</small><h3>Die feste Siedlung</h3></div>
+        <p>Errichte einen Brunnen und plane Wohnräume, Werkstätten und Lager rund um die Wasserversorgung.</p>
+        <a class="vx-item" href="/de/codex.html#catalog?view=items&amp;id=era5.craftable.settlement_well"><img loading="lazy" alt="" src="/assets/catalog/icons/a4a249cd71dd202c0257852a.png" width="48" height="48">Brunnen ↗</a>
+        <a class="vx-goals" href="/de/codex.html#catalog?view=quests&amp;era=5">Ziele ↗</a></article><article class="vx-step">
+        <div><small>Era 06</small><h3>Metall und Mechanik</h3></div>
+        <p>Verarbeite Eisen und treibe mit Windrad und Welle eine Gattersäge an.</p>
+        <a class="vx-item" href="/de/codex.html#catalog?view=items&amp;id=era6.resource.veyrium_ingot"><img loading="lazy" alt="" src="/assets/catalog/icons/f3ad5a57497bd6d567e330fe.png" width="48" height="48">Eisenbarren ↗</a>
+        <a class="vx-goals" href="/de/codex.html#catalog?view=quests&amp;era=6">Ziele ↗</a></article><article class="vx-step">
+        <div><small>Era 07</small><h3>Industrie und Versorgung</h3></div>
+        <p>Wandle Wärme in Bewegung und Strom um, stelle Stahl her und versorge die Feinmontagestation.</p>
+        <a class="vx-item" href="/de/codex.html#catalog?view=items&amp;id=era7.craftable.ektiven_generator"><img loading="lazy" alt="" src="/assets/catalog/icons/e1e8494abbd139177a896e5f.png" width="48" height="48">Ektiven-Generator ↗</a>
+        <a class="vx-goals" href="/de/codex.html#catalog?view=quests&amp;era=7">Ziele ↗</a></article><article class="vx-step">
+        <div><small>Era 08</small><h3>Elektrizität und Automation</h3></div>
+        <p>Programmiere eine Produktionskette und verfolge die automatisch gefertigte Steuerplatine bis ins Lager.</p>
+        <a class="vx-item" href="/de/codex.html#catalog?view=items&amp;id=era8.craftable.control_board"><img loading="lazy" alt="" src="/assets/catalog/icons/fb2516bf255b6e9543236f56.png" width="48" height="48">Steuerplatine ↗</a>
+        <a class="vx-goals" href="/de/codex.html#catalog?view=quests&amp;era=8">Ziele ↗</a></article></div></section><!-- vx-end --><section class="section prototype-section" id="prototype" aria-labelledby="prototype-title">
       <div class="shell prototype-grid">
         <figure class="prototype-visual reveal">
-          <img src="/assets/gallery-settlement.webp" alt="A growing Versalox settlement with fields and a camp on a hill" loading="lazy" width="1800" height="1013" />
+          <img src="/assets/gallery-settlement.webp" alt="Eine Siedlung wächst über das erste Lager hinaus." loading="lazy" width="1800" height="1013" />
           <figcaption data-i18n="prototypeCaption">Eine Siedlung wächst über das erste Lager hinaus.</figcaption>
         </figure>
         <div class="prototype-copy reveal">
@@ -168,33 +198,33 @@
     <!-- vx-start --><nav class="vx-shortcuts" aria-label="Versalox">
       <a href="/de/development.html#roadmap">Die 14 Eras entdecken ↗</a>
       <a href="/de/codex.html#catalog">Entwicklungskatalog ↗</a>
-      <a href="#system-paper">Paper 2.0 ↓</a></nav><!-- vx-end --><div class="development-card-grid"><article class="development-card"><span class="feature-number">01</span><h3>Energie &amp; Maschinen</h3><p>Aus Holzkohle wird Wärme, aus Wärme Bewegung und daraus elektrische Energie. Leitungen verbinden deine Maschinen.</p><a class="codex-system-link" href="/de/codex-energy-networks.html">Artikel lesen →</a></article>
+      <a href="#system-paper">Versalox-Bibliothek ↓</a></nav><!-- vx-end --><div class="development-card-grid"><article class="development-card"><span class="feature-number">01</span><h3>Energie &amp; Maschinen</h3><p>Aus Holzkohle wird Wärme, aus Wärme Bewegung und daraus elektrische Energie. Leitungen verbinden deine Maschinen.</p><a class="codex-system-link" href="/de/codex-energy-networks.html">Artikel lesen →</a></article>
 <article class="development-card"><span class="feature-number">02</span><h3>Versux · Deine Abläufe</h3><p>Schreibe Programme auf einer Konsole und steuere Geräte über Datenleitungen. Eine Lampe bei Dunkelheit schalten ist ein erster Anwendungsfall.</p><a class="codex-system-link" href="/de/codex-versux.html">Artikel lesen →</a></article>
 <article class="development-card"><span class="feature-number">03</span><h3>Tablet · Unterwegs zugreifen</h3><p>Greife per Funk auf eine geeignete Konsole zu. Die Apps für Versux, Geräte und Lager bringen dein Netz auf den Tabletbildschirm.</p><a class="codex-system-link" href="/de/codex-versux-tablet.html">Artikel lesen →</a></article>
 <article class="development-card"><span class="feature-number">04</span><h3>Vorysken · Vorräte verbinden</h3><p>Eine Zentrale verwaltet modulare Speicher. Transportleitungen bringen Ressourcen aus der Produktion ins Lager.</p><a class="codex-system-link" href="/de/codex-vorysken.html">Artikel lesen →</a></article></div><div class="development-actions"><a class="button button-primary" href="/de/development.html">Die 14 Eras entdecken →</a><span>Entwicklungsversion · 27. Dezember 2026</span></div></div></section>
     <!-- vx-start --><section class="vx-show shell" id="veloris" aria-labelledby="vx-gallery-title">
-       <div class="vx-lead"><div><p class="kicker">Entwicklungsversion · 27. Dezember 2026</p><h2 id="vx-gallery-title">Ein Tag auf Veloris</h2></div><p>Aufnahmen aus der Entwicklungsversion in Unity. Beobachte das Licht am selben Ufer und entdecke den Charaktereditor und die Landschaft.</p></div>
-       <div class="vx-view"><figure><a href="/assets/veloris/Ufer-Dawn.webp" data-enlarge><img loading="lazy" src="/assets/veloris/Ufer-Dawn.webp" alt="Morgen" width="1920" height="1080"></a>
-        <figcaption><span aria-live="polite">Morgen</span><a href="/assets/veloris/Ufer-Dawn.webp" data-enlarge>Bild vergrössern ↗</a></figcaption></figure>
-        <div class="vx-gallery-links"><a data-shot href="/assets/veloris/Ufer-Dawn.webp" aria-current="true">Morgen</a><a data-shot href="/assets/veloris/Ufer-Day.webp" aria-current="false">Mittag</a><a data-shot href="/assets/veloris/Ufer-Evening.webp" aria-current="false">Abend</a><a data-shot href="/assets/veloris/Steinbruecke.webp" aria-current="false">Felsbrücke</a><a data-shot href="/assets/veloris/Editor-Start.webp" aria-current="false">Charaktereditor</a><a data-shot href="/assets/veloris/Veloris-51603340.webp" aria-current="false">Hochland</a><a data-shot href="/assets/veloris/Ufer-Birch.webp" aria-current="false">Veloris · 137</a><a data-shot href="/assets/veloris/Editor-Frisur0.webp" aria-current="false">Charaktereditor II</a><a data-shot href="/assets/veloris/Editor-Fantasy0.webp" aria-current="false">Charaktereditor III</a></div></div></section><!-- vx-end --><section class="section gallery-section" aria-labelledby="gallery-title">
+       <div class="vx-lead"><div><p class="kicker">Entwicklungsversion · 27. Dezember 2026</p><h2 id="vx-gallery-title">Ein Blick ins Spiel</h2></div><p>Wähle eine Szene aus der Entwicklungsversion in Unity. Die Landschaft stammt aus der Welt mit Seed 137. Die Menüs zeigen den deutschen Client in Testsitzungen.</p></div>
+       <div class="vx-view"><figure><a href="/assets/veloris/Vista-Birch.webp" data-enlarge><img loading="lazy" src="/assets/veloris/Vista-Birch.webp" alt="Flusstal" width="1920" height="1080"></a>
+        <figcaption><span aria-live="polite">Flusstal</span><a href="/assets/veloris/Vista-Birch.webp" data-enlarge>Bild vergrössern ↗</a></figcaption></figure>
+        <div class="vx-gallery-links"><a data-shot href="/assets/veloris/Vista-Birch.webp" aria-current="true">Flusstal</a><a data-shot href="/assets/veloris/Vista-Trail.webp" aria-current="false">Waldufer</a><a data-shot href="/assets/veloris/Vista-Evening.webp" aria-current="false">Abendregen</a><a data-shot href="/assets/veloris/Editor-Start.webp" aria-current="false">Charaktereditor</a><a data-shot href="/assets/veloris/Plan_flora.webp" aria-current="false">Kleiderentwurf</a><a data-shot href="/assets/veloris/Etappe-1-2-Werkzeugbock.webp" aria-current="false">Werkzeugbock</a><a data-shot href="/assets/veloris/Chronos_Techniker.webp" aria-current="false">Chronos</a><a data-shot href="/assets/veloris/Lager.webp" aria-current="false">Holz und Metall</a><a data-shot href="/assets/veloris/Plan_wall.webp" aria-current="false">Wandentwurf</a><a data-shot href="/assets/veloris/Journal_01_Feldfuehrer.webp" aria-current="false">Questjournal</a><a data-shot href="/assets/veloris/Journal_06_Diagnose.webp" aria-current="false">Feinmontage</a><a data-shot href="/assets/veloris/tablet-storage.webp" aria-current="false">Tablet-Lager</a></div></div></section><!-- vx-end --><section class="section gallery-section" aria-labelledby="gallery-title">
       <div class="shell section-heading gallery-heading reveal">
         <div>
           <p class="kicker" data-i18n="galleryKicker">Im Spiel</p>
           <h2 id="gallery-title" data-i18n="galleryTitle">Ein Blick in den Prototyp.</h2>
         </div>
-        <p data-i18n="galleryCopy">Echte Entwicklungsbilder aus Versalox. Grafik und Systeme entwickeln sich weiter.</p>
+        <p data-i18n="galleryCopy">Diese früheren Bilder zeigen den öffentlichen Prototyp. Vergleiche das Lager und seine Stationen mit den aktuellen Entwicklungsaufnahmen weiter oben.</p>
       </div>
       <div class="shell gallery-grid">
         <figure class="gallery-item gallery-wide reveal">
-          <img src="/assets/gallery-overview.webp" alt="An overhead view of a Versalox camp and surrounding voxel landscape" loading="lazy" width="1800" height="1013" />
+          <img src="/assets/gallery-overview.webp" alt="Lager, Wege und kultiviertes Land" loading="lazy" width="1800" height="1013" />
           <figcaption data-i18n="galleryOverview">Lager, Wege und kultiviertes Land</figcaption>
         </figure>
         <figure class="gallery-item reveal">
-          <img src="/assets/gallery-crafting.webp" alt="Crafting and drying structures inside a Versalox camp" loading="lazy" width="1800" height="1013" />
+          <img src="/assets/gallery-crafting.webp" alt="Primitive Produktion" loading="lazy" width="1800" height="1013" />
           <figcaption data-i18n="galleryCrafting">Primitive Produktion</figcaption>
         </figure>
         <figure class="gallery-item reveal">
-          <img src="/assets/gallery-fire.webp" alt="A glowing campfire in the Versalox voxel world" loading="lazy" width="1800" height="1013" />
+          <img src="/assets/gallery-fire.webp" alt="Die erste Quelle von Wärme" loading="lazy" width="1800" height="1013" />
           <figcaption data-i18n="galleryFire">Die erste Quelle von Wärme</figcaption>
         </figure>
       </div>
@@ -239,15 +269,43 @@
       </div>
     </section>
     <section class="paper-section section" id="system-paper" aria-labelledby="paper-title">
-     <div class="shell paper-panel"><div><p class="kicker">Spiel und Technik · 27. Dezember 2026</p>
-     <h2 id="paper-title">Versalox Paper 2.0</h2><p>Begleite eine Siedlung auf Veloris durch acht Eras. Die technische Referenz erklärt, wie du Maschinen verbindest, Versux nutzt und Lieferungen in Vorysken verfolgst.</p>
-     <p class="paper-meta">Beide PDFs auf Englisch · Entwicklungsversion</p>
-     <details class="vx-archive"><summary>Paper 1.0 · Archiv vom Oktober 2026</summary><div><a href="/assets/papers/versalox-1.0-en-2026-10-11.pdf" hreflang="en">English</a><a href="/assets/papers/versalox-spiel-und-systemreferenz.pdf" hreflang="de">Deutsch</a><a href="/assets/papers/versalox-reference-du-jeu-et-des-systemes.pdf" hreflang="fr">Français</a><a href="/assets/papers/versalox-referencia-del-juego-y-sus-sistemas.pdf" hreflang="es">Español</a><a href="/assets/papers/versalox-referencia-do-jogo-e-dos-sistemas.pdf" hreflang="pt-br">Português (Brasil)</a></div></details></div>
-     <div class="paper-actions">
-     <a class="button button-primary" href="/assets/papers/versalox-game-and-systems-reference.pdf" type="application/pdf" hreflang="en">Paper 2.0 lesen ↗</a>
-     <a class="paper-download" href="/assets/papers/versalox-technical-reference.pdf" hreflang="en">Technische Referenz ↗</a>
-     <a class="paper-download" href="/assets/papers/versalox-game-and-systems-reference.pdf" download="Versalox-Paper-2.0.pdf" hreflang="en">Herunterladen · Paper 2.0 ↓</a>
-     <a class="paper-download" href="/assets/papers/versalox-technical-reference.pdf" download="Versalox-Technical-Reference.pdf" hreflang="en">Herunterladen · Technische Referenz ↓</a></div></div></section>
+    <div class="shell"><div class="vx-lead"><div><p class="kicker">Versalox-Bibliothek · 27. Dezember 2026</p>
+    <h2 id="paper-title">Vier Wege nach Veloris</h2></div><p>Lies die Geschichte, begleite deinen eigenen Durchlauf oder schlage ein Bauteil nach. Die Bücher behandeln den Entwicklungsstand bis Era 8. Öffentlich spielbar sind die ersten beiden Eras.</p></div>
+    <div class="vx-volumes"><article class="vx-volume">
+         <a class="vx-cover" href="/assets/papers/versalox-game-and-systems-reference-de.pdf" type="application/pdf" hreflang="de" aria-label="Lesen · Paper 2.0"><img src="/assets/papers/covers/versalox-game-and-systems-reference-de.jpg" alt="" width="481" height="680" loading="lazy"></a>
+         <div class="vx-book">
+         <small>01 &nbsp; / &nbsp; 36 Seiten &nbsp; · &nbsp; 6,4 MB</small>
+         <h3>Paper 2.0</h3><p>Am Birkenufer wird aus einem Lager eine Werkstatt. Folge einem Stamm vom Ufer zur Säge und erlebe die erste automatische Lieferung.</p>
+         <div class="vx-booklinks"><a class="vx-read" href="/assets/papers/versalox-game-and-systems-reference-de.pdf" type="application/pdf" hreflang="de" aria-label="Lesen · Paper 2.0">Lesen ↗</a>
+         <a href="/assets/papers/versalox-game-and-systems-reference-de.pdf" download="versalox-game-and-systems-reference-de.pdf" hreflang="de" aria-label="Herunterladen · Paper 2.0">PDF ↓</a></div>
+         <details class="vx-archive"><summary>Alle Sprachausgaben</summary><div><a lang="en" hreflang="en" href="/assets/papers/versalox-game-and-systems-reference.pdf">English</a><a lang="de" hreflang="de" href="/assets/papers/versalox-game-and-systems-reference-de.pdf">Deutsch</a><a lang="fr" hreflang="fr" href="/assets/papers/versalox-game-and-systems-reference-fr.pdf">Français</a><a lang="es" hreflang="es" href="/assets/papers/versalox-game-and-systems-reference-es.pdf">Español</a><a lang="pt-br" hreflang="pt-br" href="/assets/papers/versalox-game-and-systems-reference-pt-br.pdf">Português (Brasil)</a></div></details>
+         </div></article><article class="vx-volume">
+         <a class="vx-cover" href="/assets/papers/versalox-handbook-de.pdf" type="application/pdf" hreflang="de" aria-label="Lesen · Spielerhandbuch"><img src="/assets/papers/covers/versalox-handbook-de.jpg" alt="" width="481" height="680" loading="lazy"></a>
+         <div class="vx-book">
+         <small>02 &nbsp; / &nbsp; 93 Seiten &nbsp; · &nbsp; 4,0 MB</small>
+         <h3>Spielerhandbuch</h3><p>Hake deinen Fortschritt ab. Das Handbuch enthält 139 Storyziele mit beiden Fangwegen, 71 Projekte und 275 Chronikaufträge.</p>
+         <div class="vx-booklinks"><a class="vx-read" href="/assets/papers/versalox-handbook-de.pdf" type="application/pdf" hreflang="de" aria-label="Lesen · Spielerhandbuch">Lesen ↗</a>
+         <a href="/assets/papers/versalox-handbook-de.pdf" download="versalox-handbook-de.pdf" hreflang="de" aria-label="Herunterladen · Spielerhandbuch">PDF ↓</a></div>
+         <details class="vx-archive"><summary>Alle Sprachausgaben</summary><div><a lang="en" hreflang="en" href="/assets/papers/versalox-handbook.pdf">English</a><a lang="de" hreflang="de" href="/assets/papers/versalox-handbook-de.pdf">Deutsch</a><a lang="fr" hreflang="fr" href="/assets/papers/versalox-handbook-fr.pdf">Français</a><a lang="es" hreflang="es" href="/assets/papers/versalox-handbook-es.pdf">Español</a><a lang="pt-br" hreflang="pt-br" href="/assets/papers/versalox-handbook-pt-br.pdf">Português (Brasil)</a></div></details>
+         </div></article><article class="vx-volume">
+         <a class="vx-cover" href="/assets/papers/versalox-atlas-de.pdf" type="application/pdf" hreflang="de" aria-label="Lesen · Atlas"><img src="/assets/papers/covers/versalox-atlas-de.jpg" alt="" width="481" height="680" loading="lazy"></a>
+         <div class="vx-book">
+         <small>03 &nbsp; / &nbsp; 232 Seiten &nbsp; · &nbsp; 8,2 MB</small>
+         <h3>Atlas</h3><p>Finde 1’519 Gegenstände, 34 Materialien, 1’494 Rezepte und 150 Welteinträge. Die Verweise führen direkt zum passenden Eintrag im Web-Kodex.</p>
+         <div class="vx-booklinks"><a class="vx-read" href="/assets/papers/versalox-atlas-de.pdf" type="application/pdf" hreflang="de" aria-label="Lesen · Atlas">Lesen ↗</a>
+         <a href="/assets/papers/versalox-atlas-de.pdf" download="versalox-atlas-de.pdf" hreflang="de" aria-label="Herunterladen · Atlas">PDF ↓</a></div>
+         <details class="vx-archive"><summary>Alle Sprachausgaben</summary><div><a lang="en" hreflang="en" href="/assets/papers/versalox-atlas.pdf">English</a><a lang="de" hreflang="de" href="/assets/papers/versalox-atlas-de.pdf">Deutsch</a><a lang="fr" hreflang="fr" href="/assets/papers/versalox-atlas-fr.pdf">Français</a><a lang="es" hreflang="es" href="/assets/papers/versalox-atlas-es.pdf">Español</a><a lang="pt-br" hreflang="pt-br" href="/assets/papers/versalox-atlas-pt-br.pdf">Português (Brasil)</a></div></details>
+         </div></article><article class="vx-volume">
+         <a class="vx-cover" href="/assets/papers/versalox-technical-reference-de.pdf" type="application/pdf" hreflang="de" aria-label="Lesen · Technische Referenz"><img src="/assets/papers/covers/versalox-technical-reference-de.jpg" alt="" width="481" height="680" loading="lazy"></a>
+         <div class="vx-book">
+         <small>04 &nbsp; / &nbsp; 25 Seiten &nbsp; · &nbsp; 0,7 MB</small>
+         <h3>Technische Referenz</h3><p>Verbinde Maschinen, präge Chronos und finde heraus, warum ein Vorysken-Auftrag wartet. Probiere zehn geprüfte Versux-Programme aus.</p>
+         <div class="vx-booklinks"><a class="vx-read" href="/assets/papers/versalox-technical-reference-de.pdf" type="application/pdf" hreflang="de" aria-label="Lesen · Technische Referenz">Lesen ↗</a>
+         <a href="/assets/papers/versalox-technical-reference-de.pdf" download="versalox-technical-reference-de.pdf" hreflang="de" aria-label="Herunterladen · Technische Referenz">PDF ↓</a></div>
+         <details class="vx-archive"><summary>Alle Sprachausgaben</summary><div><a lang="en" hreflang="en" href="/assets/papers/versalox-technical-reference.pdf">English</a><a lang="de" hreflang="de" href="/assets/papers/versalox-technical-reference-de.pdf">Deutsch</a><a lang="fr" hreflang="fr" href="/assets/papers/versalox-technical-reference-fr.pdf">Français</a><a lang="es" hreflang="es" href="/assets/papers/versalox-technical-reference-es.pdf">Español</a><a lang="pt-br" hreflang="pt-br" href="/assets/papers/versalox-technical-reference-pt-br.pdf">Português (Brasil)</a></div></details>
+         </div></article></div>
+    <details class="vx-archive vx-old"><summary>Paper 1.0 · Archiv vom Oktober 2026</summary><div><a href="/assets/papers/versalox-1.0-en-2026-10-11.pdf" hreflang="en">English</a><a href="/assets/papers/versalox-spiel-und-systemreferenz.pdf" hreflang="de">Deutsch</a><a href="/assets/papers/versalox-reference-du-jeu-et-des-systemes.pdf" hreflang="fr">Français</a><a href="/assets/papers/versalox-referencia-del-juego-y-sus-sistemas.pdf" hreflang="es">Español</a><a href="/assets/papers/versalox-referencia-do-jogo-e-dos-sistemas.pdf" hreflang="pt-br">Português (Brasil)</a></div></details>
+    </div></section>
     </main>
 
   <footer class="site-footer">

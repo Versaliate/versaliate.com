@@ -1,4 +1,12 @@
 /* Versalox publishing surfaces. Reuse the site's shell and colour system. */
+.vx-batch {display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:1.1rem;margin:1.2rem 0 .45rem}
+.vx-batch label {margin-right:auto;font-weight:700}
+.vx-batch button,.vx-batch input {min-height:44px;min-width:44px;border:1px solid #65805b;color:#eff5d9;background:#18251d;font:inherit;text-align:center}
+.vx-batch button {font-size:1.3rem;cursor:pointer}
+.vx-batch button:disabled {opacity:.48;cursor:default}
+.vx-batch input {width:5.5rem;background:#0c1511}
+.vx-batch input:invalid {border-color:#f5b272}
+.vx-batch-hint {display:block;color:#cad5c0;line-height:1.5}
 .vx-show,.vx-road,.vx-catalog {padding-block:clamp(3rem,6vw,5.5rem); border-bottom:1px solid var(--line)}
 .vx-show h2,.vx-road h2,.vx-catalog h2 {font-size:clamp(2rem,4.3vw,3.85rem);overflow-wrap:anywhere}
 .vx-lead,.vx-stories {display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,4vw,3rem);align-items:start}

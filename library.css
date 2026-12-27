@@ -1,0 +1,110 @@
+/* Layout of the current Versalox edition. Images are captures and actual book covers. */
+:root {--mist:#f4f6e7;--fern:#d9eb9d;--bark:#2a4133}
+.site-header {background:linear-gradient(#0b120fe6,transparent);gap:1rem}
+.primary-nav {gap:clamp(12px,1.8vw,26px)}
+.primary-nav a {color:var(--mist)}
+.primary-nav a.vx-nav-books {color:var(--fern)}
+.hero {min-height:clamp(700px,88svh,900px);color:var(--mist)}
+.hero .hero-content {position:static;display:block;padding-block:140px 105px}
+.hero .hero-copy-block {position:relative;max-width:570px;z-index:1}
+.hero .hero-world,.hero::after {display:none}
+.hero .hero-shade {z-index:-1;background:linear-gradient(90deg,#0b1719f7 0%,#0c1919c7 34%,#0c171729 74%,transparent),linear-gradient(0deg,var(--deep),transparent 23%,transparent 76%,#06171666)}
+.hero .hero-screenshot {position:absolute;inset:0;z-index:auto;background:transparent;box-shadow:none;border:0;pointer-events:none}
+.hero .hero-screenshot img {position:absolute;inset:0;z-index:-2;height:100%;aspect-ratio:auto;object-fit:cover;object-position:60% 52%}
+.hero .hero-screenshot figcaption {position:absolute;right:max(20px,(100vw - 1180px)/2);bottom:4rem;padding:0;pointer-events:auto}
+.hero .hero-screenshot figcaption a {text-decoration:none;color:white;font-weight:600;padding:9px 16px;background:#0c1e18ed;border-left:3px solid var(--fern);font-size:.92rem}
+.hero .hero-shade {pointer-events:none}
+.hero .eyebrow {color:var(--fern)}
+.hero .versalox-logo {width:min(350px,74vw)}
+.hero h1 {font-size:clamp(2.4rem,4.25vw,4.2rem);max-width:16ch;text-wrap:balance;letter-spacing:-.04em;line-height:1.04;color:var(--mist)}
+.hero .hero-copy {font-size:1.09rem;line-height:1.55;color:#f4f6e7;max-width:46ch;text-shadow:0 1px 5px #111713}
+.hero .hero-specs {color:#e0e5d8}
+.hero .button-ghost {color:#fff;background:#111d1bbd;border:1px solid #eff6d87a}
+.hero .button-primary,.vx-booklinks .vx-read {background:var(--fern);color:#0f3121}
+.hero .status-strip {color:#f5f5ec}
+.hero .button:hover,.vx-booklinks .vx-read:hover {background:white;color:#0f3121}
+.vx-journey {padding-bottom:clamp(3rem,7vw,6rem)}
+.vx-notebook {padding:4rem 0 1rem;display:grid;grid-template-columns:1fr 1.5fr;gap:2rem;border-bottom:1px solid var(--line)}
+.vx-notebook h2 {font-size:clamp(2rem,3.6vw,3.6rem);line-height:1.1}
+.vx-notebook details {border-top:1px solid var(--line)}
+.vx-notebook summary {display:flex;align-items:center;gap:1.15rem;padding:1.2rem 0;color:var(--mist);cursor:pointer;font-weight:650}
+.vx-notebook summary::-webkit-details-marker {display:none}
+.vx-notebook summary::after {content:'+';margin-left:auto;color:var(--fern);font:1.3rem monospace}
+.vx-notebook details[open] summary::after {content:'−'}
+.vx-notebook summary b {font:600 .95rem monospace;color:#bad387}
+.vx-notebook details div {padding:0 2rem 1.3rem 2.25rem;color:#d1d8c9;line-height:1.6}
+.vx-notebook details a {display:inline-block;font-weight:600;color:var(--fern);text-underline-offset:4px}
+.vx-lead {align-items:end}
+.vx-lead h2 {line-height:1.06;font-size:clamp(2rem,3.8vw,3.7rem);margin-bottom:0;text-wrap:balance;overflow-wrap:break-word}
+.vx-lead>p {font-size:1.05rem;line-height:1.62;margin-bottom:0}
+.vx-lead .kicker {margin-bottom:1rem;color:#b3ce85}
+.vx-steps,.vx-volumes {margin:2.25rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.15rem}
+.vx-step {display:flex;flex-direction:column;padding:1.4rem 1.25rem 1rem;background:#1a261e;border-top:2px solid var(--moss)}
+.vx-step small,.vx-book small {display:block;font:600 .77rem/1.5 ui-monospace,Consolas,monospace;letter-spacing:.05em;color:#bed693;margin:0 0 .6rem}
+.vx-step :is(h3,p),.vx-volume :is(h3,p) {overflow-wrap:anywhere}
+.vx-step h3,.vx-volume h3 {color:var(--mist);font-size:clamp(1.15rem,1.5vw,1.38rem);margin-bottom:.75rem;letter-spacing:-.025em;line-height:1.16}
+.vx-step p,.vx-book p {font-size:.96rem;color:#c7cebf;line-height:1.57;margin-bottom:1.1rem}
+.vx-item,.vx-goals,.vx-booklinks a {font-size:.94rem;font-weight:650;color:var(--fern);text-decoration:none}
+.vx-item {display:flex;gap:.7rem;align-items:center;margin-top:auto;border-top:1px solid var(--line);padding:.8rem 0;overflow-wrap:anywhere}
+.vx-item img {flex:0 0 48px;image-rendering:pixelated;object-fit:contain}
+.vx-goals {color:var(--sand-soft);font-size:.86rem}
+.vx-booklinks a:hover,.vx-item:hover,.vx-goals:hover {text-decoration:underline;text-underline-offset:4px}
+.vx-gallery-links {max-height:540px;overflow:auto;overscroll-behavior:contain}
+.vx-view figure {width:100%;min-width:0}
+.vx-view figure img {background:#101511}
+.vx-view figcaption {min-height:3.4rem;align-items:center}
+.vx-view .vx-gallery-links a {padding:.52rem .9rem}
+.vx-view .vx-gallery-links a[aria-current=true] {background:var(--fern);color:#103124}
+.vx-view .vx-gallery-links a[aria-current=true]:before {color:#34452a}
+.vx-system {display:block;margin-top:1.45rem;max-width:32rem}
+.vx-system img {width:100%;object-fit:contain;box-shadow:var(--shadow);border:1px solid var(--line)}
+.vx-volume {min-width:0;display:flex;flex-direction:column;background:#19251e;border:1px solid #38473a}
+.vx-cover {display:flex;align-items:center;justify-content:center;padding:1.4rem 0;background:linear-gradient(130deg,#3c5043,#24342a)}
+.vx-cover img {width:62%;height:auto;box-shadow:-2px 3px 0 #a9ac97,0 10px 24px #0008;aspect-ratio:481/680;display:block}
+.vx-cover:hover img,.vx-cover:focus-visible img {outline:3px solid var(--fern)}
+.vx-book {flex:1;display:flex;flex-direction:column;padding:1.45rem 1.15rem 1.1rem}
+.vx-booklinks {margin-top:auto;display:flex;align-items:center;gap:1.2rem;padding:.35rem 0 1rem}
+.vx-read {display:inline-block;padding:.58rem 1.05rem;font-size:.98rem}
+.vx-book summary {padding-top:1rem;border-top:1px solid var(--line);font-size:.89rem;color:var(--sand-soft)}
+.vx-book .vx-archive div {font-size:.9rem;margin-bottom:0}
+.vx-old {margin-top:1.6rem}
+.paper-section#system-paper {scroll-margin-top:0;padding-block:clamp(3rem,6.5vw,6rem)}
+.vx-view .vx-gallery-links {scrollbar-color:#86a665 #142019}
+.codex-masthead-art {background:linear-gradient(90deg,#0b1816f7,#0b181668),linear-gradient(0deg,#111713,transparent),url('/assets/veloris/Vista-Trail.webp') center 48%/cover;opacity:1}
+.development-masthead {background:linear-gradient(90deg,#0b1816fa,#0b181688),linear-gradient(0deg,#111713,transparent),url('/assets/veloris/Vista-Evening.webp') center/cover}
+.development-masthead .development-lead {color:#e4eadd}
+@media(max-width:1130px){
+  .vx-steps,.vx-volumes {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vx-cover img {max-width:178px}
+  .primary-nav .vx-nav-books {display:none}
+}
+@media(max-width:850px){
+  .vx-notebook {grid-template-columns:1fr;gap:.8rem}
+  .vx-notebook details div {padding-left:0;padding-right:.5rem}
+  .hero .hero-screenshot figcaption {display:none}
+  .hero .hero-screenshot img {object-position:60% 50%}
+  .hero .hero-shade {background:linear-gradient(0deg,var(--deep) 2%,#0b1b16e6 51%,#101e1766 86%,#0e1817cc)}
+  .hero .hero-content {padding-block:170px 72px}
+  .hero .hero-copy-block {max-width:560px}
+  .vx-view .vx-gallery-links {max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+  .vx-view .vx-gallery-links a {padding:.67rem .4rem;gap:.45rem;font-size:.9rem;min-height:44px;overflow-wrap:anywhere}
+  .vx-view {grid-template-columns:1fr}
+  .vx-lead {grid-template-columns:1fr}
+}
+@media(max-width:630px){
+  .vx-steps,.vx-volumes {grid-template-columns:1fr}
+  .vx-view,.vx-steps,.vx-volumes {gap:1rem;margin-top:1.5rem}
+  .hero .hero-content {padding-block:160px 60px}
+  .hero .hero-copy {font-size:1rem}
+  .hero h1 {font-size:clamp(2.1rem,8.7vw,3.3rem)}
+  .hero .hero-screenshot img {height:63%;object-position:64% 35%}
+  .hero .hero-shade {background:linear-gradient(0deg,#111713 38%,#111713c7 63%,#11171336 85%,#111713b8)}
+  .vx-lead>p {font-size:1rem}
+  .vx-step {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.7rem}
+  .vx-step>div,.vx-step p {grid-column:1/3}
+  .vx-step p,.vx-step h3 {margin:0}
+  .vx-step .vx-item {border:0;padding:.4rem 0}
+  .vx-step .vx-goals {align-self:center}
+  .vx-cover {padding:.95rem 0}
+  .vx-cover img {width:36%}
+}

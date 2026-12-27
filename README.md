@@ -32,9 +32,16 @@ The checks cover canonical targets, reciprocal language alternates, sitemap cons
 
 ## Guides and catalog
 
-[Paper 2.0](assets/papers/versalox-game-and-systems-reference.pdf) and the [technical reference](assets/papers/versalox-technical-reference.pdf) are in English. The archive on every overview retains the October 2026 edition in all five languages. The interactive [roadmap](development.html#roadmap), gallery and [catalog](codex.html#catalog) use the selected website language. The original 19 editorial articles and their availability filters remain under the catalog.
+The [library](index.html#system-paper) offers four guides in English, German, French, Spanish and Brazilian Portuguese. Select a language on the site or on an individual volume.
 
-The catalog has 3,682 records in seven groups. The entries include 139 registered objectives, of which 135 belong to one route. These are catalog counts. They do not establish that a feature has shipped. The first three shoreline images share the same viewpoint. All nine captures come from Unity.
+- [Paper 2.0](assets/papers/versalox-game-and-systems-reference.pdf) follows the settlement at Birch Bank.
+- The [player handbook](assets/papers/versalox-handbook.pdf) has 485 PDF checkboxes. Save your own copy to keep your marks.
+- The [atlas](assets/papers/versalox-atlas.pdf) links 3,197 catalog records to the Web Codex.
+- The [technical reference](assets/papers/versalox-technical-reference.pdf) includes ten tested Versux examples.
+
+The development story covers eight eras. The public 0.0.2 download covers Eras 1–2. The archive on every overview retains the October 2026 edition in all five languages. The interactive [roadmap](development.html#roadmap), gallery and [catalog](codex.html#catalog) use the selected website language. The original 19 editorial articles and their availability filters remain under the catalog.
+
+The catalog has 3,682 records in seven groups. The entries include 139 registered objectives, of which 135 belong to one route. These are catalog counts. They do not establish that a feature has shipped. The gallery uses twelve Unity views from the development build. Three additional views illustrate device operation on the development page. A raised camera shows the river at seed 137. UI captures retain their original language. The three earlier public prototype images have their own gallery. The Codex batch selector multiplies the inputs and outputs for the requested number of cycles. Station timing stays per batch.
 
 ## Release checks
 

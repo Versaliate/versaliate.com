@@ -59,19 +59,35 @@ test('original PNGs match content addresses, no private export report',()=>{
   assert.equal(icons.size,fs.readdirSync(path.join(dir,'icons')).length);
   assert(!fs.existsSync(dir+'.validation.json'));
 });
-test('all landing pages link the same two editions, distinct from archive and public build',()=>{
+test('all landing pages link four localized books and all translated editions, distinct from archive and public build',()=>{
   const pdf = file=>read('assets/papers/'+file+'.pdf');
   assert.equal(hash(pdf('versalox-1.0-en-2026-10-11')),'32bacc4d0dbe3a16f3fe36e6aca0b9550b38591a45e9df1f38a6c0fe19732e85');
   for(const l of pages)for(const page of ['index','development','codex']){
     if(l==='en/'&&page==='development')continue;
     const s=read(l+page+'.html').toString();
     assert.match(s,/0\.0\.2/);
-    assert.match(s,/versalox-technical-reference\.pdf/);
+    const locale=l && l!=='en/' ? '-'+l.slice(0,-1) : '';
+    assert.equal((s.match(/class="vx-volume"/g)||[]).length,4);
+    for (const slug of ['game-and-systems-reference','technical-reference','handbook','atlas']) {
+      for (const lang of ['','-de','-fr','-es','-pt-br']) {
+        const base='versalox-'+slug+lang;
+        assert.ok(s.includes('/assets/papers/'+base+'.pdf'),base);
+        assert.equal(pdf(base).subarray(0,5).toString(),'%PDF-');
+        if(locale===lang) {
+          assert.ok(s.includes('download="'+base+'.pdf"'));
+          assert.ok(s.includes('src="/assets/papers/covers/'+base+'.jpg"'));
+        }
+      }
+    }
+    if(page==='index'){
+      assert.equal((s.match(/class="vx-step"/g)||[]).length,8);
+      for(const m of s.matchAll(/#catalog\?view=items&amp;id=([^"]+)/g)) assert.ok(index.some(r=>r.id===m[1]),m[1]);
+    }
     assert.match(s,/versalox-game-and-systems-reference\.pdf/);
     assert.match(s,/versalox-1\.0-en-2026-10-11\.pdf/);
     assert.equal((s.match(/id="system-paper"/g)||[]).length,1);
     if(page==='development') assert.equal((s.match(/<details id="era-/g)||[]).length,14);
-    if(page!=='codex') assert.equal((s.match(/data-shot /g)||[]).length,9);
+    if(page!=='codex') assert.equal((s.match(/data-shot /g)||[]).length,12);
     if(page==='codex') {
       assert.match(s,/id="catalog"/);
       assert.match(s,/id="codex-library"/);
