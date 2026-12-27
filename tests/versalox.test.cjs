@@ -39,11 +39,12 @@ function checkFocus(file, contents) {
 test('all 17 game pages lead to the Versalox prototype, never a portfolio or another game', () => {
   assert.equal(pages.length, 17);
   const scripts = new Set();
-  for (const { file, html, canonical } of pages) {
+  for (const { file, html, canonical, kind, prefix } of pages) {
     checkFocus(file, html);
     const downloads = anchors(html).map(a => new URL(a.href, canonical))
       .filter(url => /(^|\.)itch\.io$/i.test(url.hostname));
-    assert.ok(downloads.length > 0, file + ': missing direct prototype link');
+    assert.equal(downloads.length,kind === 'codex' ? 0 : 1, file + ': historical build only in download section');
+    assert.ok(anchors(html).some(a=>a.href===prefix+'#prototype'),file+': missing download section link');
     for (const url of downloads) {
       assert.equal(url.origin + url.pathname.replace(/\/$/, ''), game, file + ': ' + url.href);
     }

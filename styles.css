@@ -232,7 +232,7 @@ a:focus-visible {
 
 .hero-world {
   z-index: -3;
-  background: url("assets/hero-world.webp") center 58% / cover no-repeat;
+  background: url("/assets/veloris/Vista-Trail.webp") center 58% / cover no-repeat;
   transform: scale(1.015);
   opacity: 0.18;
 }
@@ -1484,7 +1484,7 @@ body.codex-open {
   background:
     linear-gradient(90deg, rgba(8, 12, 9, 0.93) 0%, rgba(8, 12, 9, 0.68) 52%, rgba(8, 12, 9, 0.52) 100%),
     linear-gradient(0deg, rgba(16, 22, 18, 0.4), rgba(16, 22, 18, 0.1)),
-    url("assets/hero-world.webp") center 44% / cover;
+    url("/assets/veloris/Vista-Trail.webp") center 44% / cover;
   filter: saturate(0.72);
   transform: scale(1.02);
 }
@@ -1846,7 +1846,7 @@ body.codex-open {
   border-bottom: 1px solid var(--line);
   background:
     linear-gradient(90deg, rgba(8, 12, 9, 0.9), rgba(8, 12, 9, 0.62)),
-    url("assets/hero-world.webp") center 42% / cover;
+    url("/assets/veloris/Vista-Trail.webp") center 42% / cover;
 }
 
 .article-breadcrumb-band .breadcrumbs {

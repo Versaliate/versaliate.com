@@ -65,7 +65,12 @@ test('all landing pages link four localized books and all translated editions, d
   for(const l of pages)for(const page of ['index','development','codex']){
     if(l==='en/'&&page==='development')continue;
     const s=read(l+page+'.html').toString();
-    assert.match(s,/0\.0\.2/);
+    assert.equal((s.match(/0\.0\.2/g)||[]).length,page==='codex'?0:1);
+    assert.match(s,/0\.5\.0/);
+    if(page==='index') {
+      assert.match(s,/<section class="vx-download" id="prototype"[\s\S]*?0\.0\.2[\s\S]+?itch\.io\/versalox/);
+      assert.equal((s.match(/data-step="\/assets\/veloris\//g)||[]).length,5);
+    }
     const locale=l && l!=='en/' ? '-'+l.slice(0,-1) : '';
     assert.equal((s.match(/class="vx-volume"/g)||[]).length,4);
     for (const slug of ['game-and-systems-reference','technical-reference','handbook','atlas']) {
@@ -84,13 +89,36 @@ test('all landing pages link four localized books and all translated editions, d
       for(const m of s.matchAll(/#catalog\?view=items&amp;id=([^"]+)/g)) assert.ok(index.some(r=>r.id===m[1]),m[1]);
     }
     assert.match(s,/versalox-game-and-systems-reference\.pdf/);
-    assert.match(s,/versalox-1\.0-en-2026-10-11\.pdf/);
+    assert.doesNotMatch(s,/versalox-1\.0-en-2026-10-11\.pdf/);
     assert.equal((s.match(/id="system-paper"/g)||[]).length,1);
     if(page==='development') assert.equal((s.match(/<details id="era-/g)||[]).length,14);
-    if(page!=='codex') assert.equal((s.match(/data-shot /g)||[]).length,12);
+    if(page!=='codex') {
+      const shots=[...s.matchAll(/data-shot data-series="(\d)" href="\/assets\/veloris\/([a-z0-9_-]+\.webp)"/gi)];
+      assert.equal(new Set(shots.map(m=>m[2])).size,36);
+      for(let i=0;i<6;i++) assert.equal(shots.filter(m=>Number(m[1])===i).length,6);
+      for(const m of shots) assert.equal(read('assets/veloris/'+m[2]).toString('ascii',8,12),'WEBP');
+    }
     if(page==='codex') {
       assert.match(s,/id="catalog"/);
       assert.match(s,/id="codex-library"/);
     }
   }
+});
+
+test('every article and overview uses current game artwork and no legacy demo badges',()=>{
+  let count=0;
+  for(const dir of pages) for (const file of fs.readdirSync(path.join(root,dir))) {
+    if(!/^(?:index|development|codex[^.]*)\.html$/.test(file))continue;
+    const html=read(dir+file).toString();
+    count++;
+    assert.doesNotMatch(html,/\/assets\/(?:gallery-|hero-world|codex\/|og-versaliate)|data-release=|codex-release-badge/);
+    if (!file.startsWith('codex-'))continue;
+    assert.doesNotMatch(html,/0\.0\.2/);
+    const icons=[...html.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m=>m[1]);
+    assert.equal(icons.length,4);
+    for(const img of icons) assert.match(img,/^\/assets\/catalog\/icons\/[a-f0-9]{24}\.png$/);
+    const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])[0];
+    assert.equal(new URL(schema.image).pathname,icons[0]);
+  }
+  assert.equal(count,112);
 });

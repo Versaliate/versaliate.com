@@ -42,6 +42,7 @@
   bindChoices('.vx-start-option', button => {
     figure.src = button.dataset.step;
     figure.alt = button.lastChild.textContent.trim();
+    document.querySelector('.vx-first figcaption span').textContent = figure.alt;
     figure.closest('a').href = button.dataset.step;
   });
   const form = document.querySelector('.vx-finder');

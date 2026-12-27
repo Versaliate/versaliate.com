@@ -6,9 +6,9 @@ The site is a dependency-free static GitHub Pages project. It supports German, E
 
 ## Landing-page content and presentation
 
-The public Windows prototype remains 0.0.2, single-player Eras 1 and 2. As of 27 December 2026 the internal story reaches Era 8. Eras 9 to 14 describe future plans. LAN co-op is in testing. There is no new game download in this website update.
+The site documents the Unity development project (0.5.0) through Era 8. Eras 9 to 14 are plans. LAN co-op is in testing. Only the separate download area describes the older public Windows prototype (0.0.2, single-player Eras 1 and 2). All 36 album scenes are from current game test sessions. Machinery in the field album is staged for inspection.
 
-Landing-page text is rendered directly in each `index.html`, including the English alias. They load `language-nav.js` once for the language selector. `script.js` handles the mobile menu, landscapes, prototype walkthrough and item search. Shared navigation and responsive game layouts are in `focus.css`. Keep content visible by default in CSS, so a missing script cannot hide entire sections. The header background also works without JavaScript.
+Landing-page text is rendered directly in each `index.html`, including the English alias. They load `language-nav.js` once for the language selector. `script.js` handles the mobile menu, landscapes, development walkthrough and item search. Shared navigation and responsive game layouts are in `focus.css`. Keep content visible by default in CSS, so a missing script cannot hide entire sections. The header background also works without JavaScript.
 
 When changing the layout, check desktop and mobile views, language navigation, content visibility and the download button in addition to the automated SEO checks below.
 
@@ -39,9 +39,9 @@ The [library](index.html#system-paper) offers four guides in English, German, Fr
 - The [atlas](assets/papers/versalox-atlas.pdf) links 3,197 catalog records to the Web Codex.
 - The [technical reference](assets/papers/versalox-technical-reference.pdf) includes ten tested Versux examples.
 
-The development story covers eight eras. The public 0.0.2 download covers Eras 1–2. The archive on every overview retains the October 2026 edition in all five languages. The interactive [roadmap](development.html#roadmap), gallery and [catalog](codex.html#catalog) use the selected website language. The original 19 editorial articles and their availability filters remain under the catalog.
+The development story covers eight eras. The public 0.0.2 download covers Eras 1–2. Older PDFs retain their direct download addresses outside the current library. The interactive [roadmap](development.html#roadmap), gallery and [catalog](codex.html#catalog) use the selected website language. Each language has 19 articles with current game icons, updated descriptions, search, category filters and links into the catalog.
 
-The catalog has 3,682 records in seven groups. The entries include 139 registered objectives, of which 135 belong to one route. These are catalog counts. They do not establish that a feature has shipped. The gallery uses twelve Unity views from the development build. Three additional views illustrate device operation on the development page. A raised camera shows the river at seed 137. UI captures retain their original language. The three earlier public prototype images have their own gallery. The Codex batch selector multiplies the inputs and outputs for the requested number of cycles. Station timing stays per batch.
+The catalog has 3,682 records in seven groups. The entries include 139 registered objectives, of which 135 belong to one route. These are catalog counts. They do not establish that a feature has shipped. The gallery offers six albums of six Unity images. The interactive tour illustrates five stages from riverbank to automated workshop. A raised camera shows the river at seed 137. UI captures retain their original language. The Codex batch selector multiplies the inputs and outputs for the requested number of cycles. Station timing stays per batch.
 
 ## Release checks
 
@@ -53,4 +53,4 @@ Run the complete test suite from this checkout with Node.js.
 node --test tests/*.test.cjs
 ```
 
-Before deployment check the guide links, a recipe in each language, the 14-era view and the availability filters at phone and desktop sizes. After deployment compare the served PDFs and catalog with the staged files and open the custom domain. Changing the game download or release description requires a separate release decision.
+Before deployment check the guide links, a recipe in each language, the 14-era view and the gallery and article filters at phone and desktop sizes. After deployment compare the served PDFs and catalog with the staged files and open the custom domain. Changing the game download or release description requires a separate release decision.
