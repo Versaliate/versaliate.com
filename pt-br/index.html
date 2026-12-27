@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Versaliate | Jogos independentes — Versalox</title>
-  <meta id="meta-description" name="description" content="Jogue Versalox Prototype 0.0.2 no Windows: sobreviva, processe materiais e construa um povoado nas Eras 1 e 2. Desenvolvido por uma pessoa na Suíça." />
+  <title>Versalox – Sobrevivência e construção em Veloris</title>
+  <meta id="meta-description" name="description" content="Explore Veloris em Versalox. Jogue as duas primeiras eras no Windows, consulte receitas no códice e descubra como automatizar sua oficina." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#111713" />
   <meta name="color-scheme" content="dark" />
@@ -18,121 +18,85 @@
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="preload" href="/assets/veloris/Vista-Birch.webp" as="image" type="image/webp" />
   <link rel="stylesheet" href="/styles.css" />
-  <link rel="stylesheet" href="/development.css" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Versaliate" />
-  <meta property="og:title" content="Versaliate | Jogos independentes — Versalox" />
-  <meta property="og:description" content="Jogue Versalox Prototype 0.0.2 no Windows: sobreviva, processe materiais e construa um povoado nas Eras 1 e 2. Desenvolvido por uma pessoa na Suíça." />
+  <meta property="og:site_name" content="Versalox" />
+  <meta property="og:title" content="Versalox – Sobrevivência e construção em Veloris" />
+  <meta property="og:description" content="Explore Veloris em Versalox. Jogue as duas primeiras eras no Windows, consulte receitas no códice e descubra como automatizar sua oficina." />
   <meta property="og:url" content="https://www.versaliate.com/pt-br/" />
   <meta property="og:image" content="https://www.versaliate.com/assets/veloris/Vista-Birch.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Versaliate | Jogos independentes — Versalox" />
-  <meta name="twitter:description" content="Jogue Versalox Prototype 0.0.2 no Windows: sobreviva, processe materiais e construa um povoado nas Eras 1 e 2. Desenvolvido por uma pessoa na Suíça." />
+  <meta name="twitter:title" content="Versalox – Sobrevivência e construção em Veloris" />
+  <meta name="twitter:description" content="Explore Veloris em Versalox. Jogue as duas primeiras eras no Windows, consulte receitas no códice e descubra como automatizar sua oficina." />
   <meta name="twitter:image" content="https://www.versaliate.com/assets/veloris/Vista-Birch.webp" />
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoGame",
-    "name": "Versalox",
-    "url": "https://www.versaliate.com/pt-br/",
-    "sameAs": "https://versaliate.itch.io/versalox",
-    "author": { "@type": "Organization", "name": "Versaliate", "url": "https://www.versaliate.com/" },
-    "gamePlatform": "Windows",
-    "genre": ["Survival", "Crafting", "Building", "Exploration"],
-    "inLanguage": "pt-BR",
-    "applicationCategory": "Game"
-  }
-  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Versalox","url":"https://www.versaliate.com/pt-br/","sameAs":"https://versaliate.itch.io/versalox","author":{"@type":"Organization","name":"Versaliate","url":"https://www.versaliate.com/"},"gamePlatform":"Windows","genre":["Survival","Crafting","Building","Exploration"],"inLanguage":"pt-BR","applicationCategory":"Game","description":"Explore Veloris em Versalox. Jogue as duas primeiras eras no Windows, consulte receitas no códice e descubra como automatizar sua oficina."}</script>
   <link rel="stylesheet" href="/paper.css" />
-    <!-- vx-start --><link rel="stylesheet" href="/publication.css" /><link rel="stylesheet" href="/library.css" /><!-- vx-end --></head>
+
+    <!-- vx-start --><link rel="stylesheet" href="/publication.css" /><link rel="stylesheet" href="/library.css" /><!-- vx-end -->
+  <link rel="stylesheet" href="/focus.css" />
+</head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Ir para o conteúdo</a>
 
-  <header class="site-header" id="site-header">
-    <a class="wordmark" href="#top" aria-label="Versaliate home">VERSALIATE</a>
-    <nav class="primary-nav" aria-label="Navegação principal" data-i18n-aria="navAria">
-      <a href="#versalox" data-i18n="navVersalox">Versalox</a>
-      <a href="#prototype" data-i18n="navPrototype">Protótipo 0.0.2</a>
-      <a href="#development">Desenvolvimento</a>
-      <a href="#about" data-i18n="navAbout">Sobre</a>
-    <!-- vx-start --><a class="vx-nav-books" href="#system-paper">Guias de campo</a><!-- vx-end --></nav>
-    <div class="header-actions">
-      <a class="codex-launch" href="/pt-br/codex.html" data-i18n="navCodex">Códice</a>
-      <label class="language-picker">
-        <span class="sr-only" data-i18n="languageLabel">Idioma</span>
-        <select id="language-select" aria-label="Idioma"><option value="/de/">Deutsch</option><option value="/">English</option><option value="/fr/">Français</option><option value="/es/">Español</option><option value="/pt-br/" selected>Português (Brasil)</option></select>
-      </label>
+  <header class="site-header vx-header" id="site-header">
+    <a class="vx-brand" href="/pt-br/"><span class="vx-emblem" aria-hidden="true"></span>Versalox</a>
+    <button type="button" id="vx-toggle" aria-expanded="false" aria-controls="vx-nav" aria-label="Menu"><span></span></button>
+    <nav id="vx-nav" class="primary-nav" aria-label="Navegação principal"><a href="/pt-br/#versalox" aria-current="page">O jogo</a><a href="/pt-br/#veloris">Galeria</a><a href="/pt-br/codex.html">Códice</a><a href="/pt-br/development.html">Desenvolvimento</a><a href="#system-paper">Biblioteca</a></nav>
+    <div class="vx-tools">
+      <label class="vx-locale"><span aria-hidden="true">PT <svg viewBox="0 0 12 8" width="11" height="8"><path fill="none" stroke="currentColor" stroke-width="2" d="m1 1 5 5 5-5"/></svg></span><select id="language-select" aria-label="Idioma"><option value="/de/">Deutsch</option><option value="/">English</option><option value="/fr/">Français</option><option value="/es/">Español</option><option value="/pt-br/" selected>Português (Brasil)</option></select></label>
+      <a class="vx-mini-play" href="/pt-br/#prototype">Jogar</a>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-world" aria-hidden="true"></div>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-content shell">
-        <div class="hero-copy-block">
-        <p class="eyebrow" data-i18n="heroEyebrow">Desenvolvido por uma pessoa na Suíça</p>
-        <img class="versalox-logo" src="/assets/versalox-logo.png" alt="Versalox" width="2048" height="544" />
-        <h1 id="hero-title">Seu primeiro machado. Sua própria fábrica.</h1>
-        <p class="hero-copy">Escolha uma margem em Veloris. Rache madeira, aprenda uma profissão e transmita o que sabe a uma máquina. Cada passo muda seu mundo.</p>
-        <p class="hero-specs">Windows · Um jogador · 5 idiomas</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="https://versaliate.itch.io/versalox" target="_blank" rel="noopener" data-i18n="playPrototype">Jogar o protótipo 0.0.2</a>
-          <a class="button button-ghost" href="#system-paper">Biblioteca de Versalox ↓</a>
-        </div>
-        <a class="status-strip" href="#development">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span data-i18n="heroStatus">0.0.2: Eras 1 e 2 disponíveis · Ver desenvolvimento</span>
-          <span aria-hidden="true">↓</span>
-        </a>
-        </div>
-        <figure class="hero-screenshot"><img src="/assets/veloris/Vista-Birch.webp" alt="Sobre o rio · Veloris" width="1920" height="1080" fetchpriority="high"><figcaption><a href="#veloris">Veloris &nbsp; / &nbsp; Sobre o rio &nbsp; ↘</a></figcaption></figure>
+    <section class="vx-horizon" id="top" aria-labelledby="vx-title">
+      <img id="vx-panorama" alt="" src="/assets/veloris/Vista-Birch.webp" width="1920" height="1080" fetchpriority="high">
+      <div class="vx-welcome shell">
+        <img class="vx-logo" src="/assets/versalox-logo.png" alt="Versalox" width="1708" height="464" fetchpriority="high">
+        <h1 id="vx-title"><span class="sr-only">Versalox — </span>Faça de Veloris o seu lar.</h1>
+        <p>Derrube sua primeira árvore, funde um povoado e ensine seu ofício às máquinas.</p>
+        <div class="vx-choices"><a class="vx-play" href="https://versaliate.itch.io/versalox">Jogar o protótipo <span aria-hidden="true">↗</span></a>
+          <a class="vx-explore" href="#versalox">Conhecer o jogo <span aria-hidden="true">↓</span></a></div>
+        <small>Windows · Um jogador · Eras 1 e 2</small>
       </div>
-      <div class="hero-edge" aria-hidden="true"></div>
-    </section>
-
-    <section class="section intro" id="versalox" aria-labelledby="intro-title">
-      <div class="shell intro-grid">
-        <div class="section-heading reveal">
-          <p class="kicker" data-i18n="introKicker">Versalox</p>
-          <h2 id="intro-title" data-i18n="introTitle">Sobreviver é o começo.</h2>
-        </div>
-        <div class="intro-copy reveal">
-          <p data-i18n="introCopy">Comece com comida, água e um lugar para dormir. Madeira, argila e as primeiras estações formam um povoado. Na versão em desenvolvimento, o caminho segue para a metalurgia, a energia e as máquinas controláveis.</p>
-          <div class="fact-row" aria-label="Informações sobre Versalox" data-i18n-aria="factsAria">
-            <div><strong>2</strong><span data-i18n="factEras">eras na versão pública</span></div>
-            <div><strong>5</strong><span data-i18n="factLanguages">idiomas disponíveis</span></div>
-            <div><strong>1</strong><span data-i18n="factDeveloper">desenvolvedor independente</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="shell feature-grid">
-        <article class="feature-card reveal">
-          <span class="feature-number">01</span>
-          <h3 data-i18n="featureSurviveTitle">Sobreviva à natureza</h3>
-          <p data-i18n="featureSurviveCopy">Gerencie fome, sede, vigor e fadiga enquanto aprende o que o mundo pode oferecer.</p>
-        </article>
-        <article class="feature-card reveal">
-          <span class="feature-number">02</span>
-          <h3 data-i18n="featureBuildTitle">Dê um propósito aos materiais</h3>
-          <p data-i18n="featureBuildCopy">Divida, combine e armazene quantidades de material sem perder recursos. Transforme seu trabalho em fundações, paredes e um lar.</p>
-        </article>
-        <article class="feature-card reveal">
-          <span class="feature-number">03</span>
-          <h3 data-i18n="featureProgressTitle">Conecte sua produção</h3>
-          <p data-i18n="featureProgressCopy">Rache madeira, produza carvão, seque argila e queime cerâmica. Cada estação prepara o próximo passo do seu povoado.</p>
-        </article>
-        <article class="feature-card reveal">
-          <span class="feature-number">04</span>
-          <h3 data-i18n="featureWorldTitle">Construa com um objetivo</h3>
-          <p data-i18n="featureWorldCopy">Siga as missões principais da sobrevivência ao povoado, ou explore e construa com mais liberdade no modo Sandbox.</p>
-        </article>
+      <div class="vx-horizon-foot shell">
+        <div class="vx-caption"><span>Veloris <i>/</i> <strong aria-live="polite">Vale do rio</strong></span><small>Versão em desenvolvimento</small></div>
+        <div class="vx-scenes" role="group" aria-label="Escolher paisagem"><button type="button" class="vx-switch" aria-pressed="true" aria-label="Vale do rio" title="Vale do rio" data-scene="/assets/veloris/Vista-Birch.webp"><img width="80" height="45" src="/assets/veloris/Vista-Birch.webp" alt=""></button><button type="button" class="vx-switch" aria-pressed="false" aria-label="Margem arborizada" title="Margem arborizada" data-scene="/assets/veloris/Vista-Trail.webp"><img width="80" height="45" src="/assets/veloris/Vista-Trail.webp" alt=""></button><button type="button" class="vx-switch" aria-pressed="false" aria-label="Chuva ao anoitecer" title="Chuva ao anoitecer" data-scene="/assets/veloris/Vista-Evening.webp"><img width="80" height="45" src="/assets/veloris/Vista-Evening.webp" alt=""></button></div>
       </div>
     </section>
-    <!-- vx-start --><section class="vx-journey shell" id="journey" aria-labelledby="route-title">
+    <section class="vx-first shell" id="versalox" aria-labelledby="vx-start-title">
+      <div id="prototype">
+        <p class="kicker">Protótipo 0.0.2</p><h2 id="vx-start-title">Sua primeira noite em Veloris</h2>
+        <div class="vx-begin"><div class="vx-start-line"><button class="vx-start-option" type="button" aria-pressed="true" data-step="/assets/gallery-fire.webp"><b>01</b> Acender uma fogueira</button>
+        <p>Procure uma clareira perto da água. Junte madeira e acenda a fogueira antes de anoitecer.</p></div><div class="vx-start-line"><button class="vx-start-option" type="button" aria-pressed="false" data-step="/assets/gallery-crafting.webp"><b>02</b> Fabricar ferramentas</button>
+        <p>Prenda uma pedra a um cabo de madeira com fibras vegetais. Use a machadinha para cortar a madeira da sua oficina.</p></div><div class="vx-start-line"><button class="vx-start-option" type="button" aria-pressed="false" data-step="/assets/gallery-settlement.webp"><b>03</b> Criar um povoado</button>
+        <p>Marque o centro do povoado. Abra caminhos entre a oficina, o depósito e as plantações.</p></div></div>
+        <a href="https://versaliate.itch.io/versalox" class="vx-textlink">Baixar o protótipo no itch.io ↗</a>
+      </div>
+      <figure><a href="/assets/gallery-fire.webp"><img class="vx-start-image" width="1800" height="1013" loading="lazy" src="/assets/gallery-fire.webp" alt="Acender uma fogueira"></a>
+      <figcaption>Windows · Um jogador · Eras 1 e 2</figcaption></figure>
+    </section>
+    <div class="vx-band"><section class="vx-show shell" id="veloris" aria-labelledby="vx-gallery-title">
+       <div class="vx-lead"><div><p class="kicker">Versão em desenvolvimento · 27 de dezembro de 2026</p><h2 id="vx-gallery-title">Por dentro do jogo</h2></div><p>Explore cenas da versão em desenvolvimento no Unity. A paisagem usa a semente 137. Os menus mostram o jogo em alemão durante os testes.</p></div>
+       <div class="vx-view"><figure><a href="/assets/veloris/Editor-Start.webp" data-enlarge><img loading="lazy" src="/assets/veloris/Editor-Start.webp" alt="Personagem" width="1920" height="1080"></a>
+        <figcaption><span aria-live="polite">Personagem</span><a href="/assets/veloris/Editor-Start.webp" data-enlarge>Ampliar imagem ↗</a></figcaption></figure>
+        <div class="vx-gallery-links"><a data-shot href="/assets/veloris/Vista-Birch.webp" aria-current="false">Vale do rio</a><a data-shot href="/assets/veloris/Vista-Trail.webp" aria-current="false">Margem arborizada</a><a data-shot href="/assets/veloris/Vista-Evening.webp" aria-current="false">Chuva ao anoitecer</a><a data-shot href="/assets/veloris/Editor-Start.webp" aria-current="true">Personagem</a><a data-shot href="/assets/veloris/Plan_flora.webp" aria-current="false">Desenho de roupa</a><a data-shot href="/assets/veloris/Etappe-1-2-Werkzeugbock.webp" aria-current="false">Bancada</a><a data-shot href="/assets/veloris/Chronos_Techniker.webp" aria-current="false">Cronos</a><a data-shot href="/assets/veloris/Lager.webp" aria-current="false">Madeira e metal</a><a data-shot href="/assets/veloris/Plan_wall.webp" aria-current="false">Projeto de parede</a><a data-shot href="/assets/veloris/Journal_01_Feldfuehrer.webp" aria-current="false">Diário</a><a data-shot href="/assets/veloris/Journal_06_Diagnose.webp" aria-current="false">Montagem fina</a><a data-shot href="/assets/veloris/tablet-storage.webp" aria-current="false">Estoque no tablet</a></div></div></section></div>
+    <section class="vx-compass shell" aria-labelledby="vx-find-title">
+      <div><p class="kicker">Códice · Versão em desenvolvimento</p><h2 id="vx-find-title">Encontre o próximo ingrediente</h2>
+        <form class="vx-finder" action="/pt-br/codex.html#catalog" role="search">
+          <input name="q" type="search" maxlength="96" placeholder="Ex. fibra vegetal, cobre, machadinha" aria-label="Buscar itens"><button>Buscar</button>
+        </form>
+        <a class="vx-textlink" href="/pt-br/codex.html">Abrir o códice →</a>
+      </div>
+      <div class="vx-quick"><a href="/pt-br/codex-stone-hatchet.html"><img loading="lazy" width="62" height="62" src="/assets/codex/stone-hatchet.png" alt="">Machadinha de pedra <span>↗</span></a><a href="/pt-br/codex-settlement-marker.html"><img loading="lazy" width="62" height="62" src="/assets/codex/settlement-marker.png" alt="">Marcador de assentamento <span>↗</span></a><a href="/pt-br/codex-rauk.html"><img loading="lazy" width="62" height="62" src="/assets/codex/rauk.png" alt="">Rauk <span>↗</span></a><a href="/pt-br/codex-versux.html"><img loading="lazy" width="62" height="62" src="/assets/codex/versux-console.png" alt="">Versux <span>↗</span></a></div>
+    </section>
+    <section id="development" class="vx-path">
+      <div class="vx-progress shell">
+       <div><p class="kicker">Desenvolvimento · 27 de dezembro de 2026</p><h2>Do primeiro acampamento à sua própria fábrica.</h2><p>Você fabrica a primeira placa de controle. Para a segunda, transfere seu conhecimento para duas máquinas, cria uma ordem de produção e acompanha a entrega até o depósito.</p></div>
+       <div><p>A história chega à era 8 nos testes internos. O protótipo público 0.0.2 continua para um jogador e inclui as eras 1 e 2. As eras 9 a 14 estão nos planos. O modo cooperativo em rede local está em testes.</p><a class="vx-textlink" href="/pt-br/development.html#roadmap">Explore as 14 eras →</a></div>
+      </div>
+      <section class="vx-journey shell" id="journey" aria-labelledby="route-title">
       <div class="vx-lead"><div><p class="kicker">Versão em desenvolvimento · Era 01–08</p><h2 id="route-title">Oito eras, oito itens</h2></div><p>Escolha um item para ver receitas e ingredientes no códice ou abra os objetivos de uma era.</p></div>
       <div class="vx-steps"><article class="vx-step">
         <div><small>Era 01</small><h3>Primeira subida</h3></div>
@@ -166,107 +130,7 @@
         <div><small>Era 08</small><h3>Eletricidade e automação</h3></div>
         <p>Programe uma linha de produção e acompanhe uma placa de controle até o depósito.</p>
         <a class="vx-item" href="/pt-br/codex.html#catalog?view=items&amp;id=era8.craftable.control_board"><img loading="lazy" alt="" src="/assets/catalog/icons/fb2516bf255b6e9543236f56.png" width="48" height="48">Placa de controle ↗</a>
-        <a class="vx-goals" href="/pt-br/codex.html#catalog?view=quests&amp;era=8">Objetivos ↗</a></article></div></section><!-- vx-end --><section class="section prototype-section" id="prototype" aria-labelledby="prototype-title">
-      <div class="shell prototype-grid">
-        <figure class="prototype-visual reveal">
-          <img src="/assets/gallery-settlement.webp" alt="Um assentamento cresce além do primeiro acampamento." loading="lazy" width="1800" height="1013" />
-          <figcaption data-i18n="prototypeCaption">Um assentamento cresce além do primeiro acampamento.</figcaption>
-        </figure>
-        <div class="prototype-copy reveal">
-          <p class="kicker" data-i18n="prototypeKicker">Já disponível · Protótipo 0.0.2</p>
-          <h2 id="prototype-title" data-i18n="prototypeTitle">Duas eras para descobrir.</h2>
-          <p data-i18n="prototypeCopy">A Era 1 apresenta coleta, caça, pesca e seu primeiro abrigo. A Era 2 acrescenta produção, cultivo e uma progressão de povoado que você pode concluir.</p>
-          <ul class="era-list">
-            <li data-i18n="eraFeatureOne">Marcenaria, argila, carvão vegetal e cerâmica</li>
-            <li data-i18n="eraFeatureTwo">Estações de produção e materiais baseados em quantidades</li>
-            <li data-i18n="eraFeatureThree">Logística de água e cultivo de recursos primordiais</li>
-            <li data-i18n="eraFeatureFour">Construção com argila compactada, objetivos de assentamento e novas missões</li>
-          </ul>
-          <div class="development-note">
-            <span class="status-dot" aria-hidden="true"></span>
-            <div>
-              <strong data-i18n="activeDevelopment">No projeto: energia, Versux e Vorysken</strong>
-              <span data-i18n="releaseNote">O desenvolvimento já vai além da Era 2. Os novos sistemas de máquinas, controle e armazenamento ainda não fazem parte da versão pública 0.0.2.</span>
-            </div>
-          </div>
-          <p class="vision-note">Das primeiras ferramentas à produção conectada: descubra o que já está sendo testado e para onde Versalox está indo. <a href="/pt-br/development.html">Conhecer o desenvolvimento →</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section development-section" id="development" aria-labelledby="development-title"><div class="shell"><div class="development-heading"><div><p class="kicker">Versalox continua crescendo</p><h2 id="development-title">Do primeiro acampamento à sua própria fábrica.</h2></div><p>Você fabrica a primeira placa de controle. Para a segunda, transfere seu conhecimento para duas máquinas, cria uma ordem de produção e acompanha a entrega até o depósito.</p></div><p class="development-context">A história chega à era 8 nos testes internos. O protótipo público 0.0.2 continua para um jogador e inclui as eras 1 e 2.</p>
-    <!-- vx-start --><nav class="vx-shortcuts" aria-label="Versalox">
-      <a href="/pt-br/development.html#roadmap">Explore as 14 eras ↗</a>
-      <a href="/pt-br/codex.html#catalog">Catálogo de desenvolvimento ↗</a>
-      <a href="#system-paper">Biblioteca de Versalox ↓</a></nav><!-- vx-end --><div class="development-card-grid"><article class="development-card"><span class="feature-number">01</span><h3>Energia e máquinas</h3><p>O carvão vira calor, o calor vira movimento e o movimento vira eletricidade. Conexões físicas ligam suas máquinas.</p><a class="codex-system-link" href="/pt-br/codex-energy-networks.html">Ler artigo →</a></article>
-<article class="development-card"><span class="feature-number">02</span><h3>Versux · Suas rotinas</h3><p>Escreva programas em um console e controle dispositivos por conexões de dados. Acender uma lâmpada ao anoitecer é um primeiro exemplo.</p><a class="codex-system-link" href="/pt-br/codex-versux.html">Ler artigo →</a></article>
-<article class="development-card"><span class="feature-number">03</span><h3>Tablet · Acesso em movimento</h3><p>Conecte-se por rádio a um console adequado. Os aplicativos Versux, Dispositivos e Armazenamento mostram sua rede no tablet.</p><a class="codex-system-link" href="/pt-br/codex-versux-tablet.html">Ler artigo →</a></article>
-<article class="development-card"><span class="feature-number">04</span><h3>Vorysken · Conecte suas reservas</h3><p>Uma central gerencia armazenamento modular. Linhas de transporte levam recursos da produção até o estoque.</p><a class="codex-system-link" href="/pt-br/codex-vorysken.html">Ler artigo →</a></article></div><div class="development-actions"><a class="button button-primary" href="/pt-br/development.html">Explore as 14 eras →</a><span>Versão em desenvolvimento · 27 de dezembro de 2026</span></div></div></section>
-    <!-- vx-start --><section class="vx-show shell" id="veloris" aria-labelledby="vx-gallery-title">
-       <div class="vx-lead"><div><p class="kicker">Versão em desenvolvimento · 27 de dezembro de 2026</p><h2 id="vx-gallery-title">Por dentro do jogo</h2></div><p>Explore cenas da versão em desenvolvimento no Unity. A paisagem usa a semente 137. Os menus mostram o jogo em alemão durante os testes.</p></div>
-       <div class="vx-view"><figure><a href="/assets/veloris/Vista-Birch.webp" data-enlarge><img loading="lazy" src="/assets/veloris/Vista-Birch.webp" alt="Vale do rio" width="1920" height="1080"></a>
-        <figcaption><span aria-live="polite">Vale do rio</span><a href="/assets/veloris/Vista-Birch.webp" data-enlarge>Ampliar imagem ↗</a></figcaption></figure>
-        <div class="vx-gallery-links"><a data-shot href="/assets/veloris/Vista-Birch.webp" aria-current="true">Vale do rio</a><a data-shot href="/assets/veloris/Vista-Trail.webp" aria-current="false">Margem arborizada</a><a data-shot href="/assets/veloris/Vista-Evening.webp" aria-current="false">Chuva ao anoitecer</a><a data-shot href="/assets/veloris/Editor-Start.webp" aria-current="false">Personagem</a><a data-shot href="/assets/veloris/Plan_flora.webp" aria-current="false">Desenho de roupa</a><a data-shot href="/assets/veloris/Etappe-1-2-Werkzeugbock.webp" aria-current="false">Bancada</a><a data-shot href="/assets/veloris/Chronos_Techniker.webp" aria-current="false">Cronos</a><a data-shot href="/assets/veloris/Lager.webp" aria-current="false">Madeira e metal</a><a data-shot href="/assets/veloris/Plan_wall.webp" aria-current="false">Projeto de parede</a><a data-shot href="/assets/veloris/Journal_01_Feldfuehrer.webp" aria-current="false">Diário</a><a data-shot href="/assets/veloris/Journal_06_Diagnose.webp" aria-current="false">Montagem fina</a><a data-shot href="/assets/veloris/tablet-storage.webp" aria-current="false">Estoque no tablet</a></div></div></section><!-- vx-end --><section class="section gallery-section" aria-labelledby="gallery-title">
-      <div class="shell section-heading gallery-heading reveal">
-        <div>
-          <p class="kicker" data-i18n="galleryKicker">No jogo</p>
-          <h2 id="gallery-title" data-i18n="galleryTitle">Um olhar sobre o protótipo.</h2>
-        </div>
-        <p data-i18n="galleryCopy">Estas imagens anteriores mostram o protótipo público. Compare o acampamento e as estações com as imagens de desenvolvimento acima.</p>
-      </div>
-      <div class="shell gallery-grid">
-        <figure class="gallery-item gallery-wide reveal">
-          <img src="/assets/gallery-overview.webp" alt="Acampamento, caminhos e terras cultivadas" loading="lazy" width="1800" height="1013" />
-          <figcaption data-i18n="galleryOverview">Acampamento, caminhos e terras cultivadas</figcaption>
-        </figure>
-        <figure class="gallery-item reveal">
-          <img src="/assets/gallery-crafting.webp" alt="Produção primitiva" loading="lazy" width="1800" height="1013" />
-          <figcaption data-i18n="galleryCrafting">Produção primitiva</figcaption>
-        </figure>
-        <figure class="gallery-item reveal">
-          <img src="/assets/gallery-fire.webp" alt="A primeira fonte de calor" loading="lazy" width="1800" height="1013" />
-          <figcaption data-i18n="galleryFire">A primeira fonte de calor</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section games-section" id="games" aria-labelledby="games-title">
-      <div class="shell games-layout">
-        <div class="section-heading reveal">
-          <p class="kicker" data-i18n="gamesKicker">Jogos e experimentos</p>
-          <h2 id="games-title" data-i18n="gamesTitle">Mais da Versaliate.</h2>
-          <p data-i18n="gamesCopy">Versalox é o projeto principal em desenvolvimento ativo. Os protótipos jogáveis anteriores continuam disponíveis como marcos dessa jornada.</p>
-        </div>
-        <div class="game-list">
-          <a class="game-card reveal" href="https://versaliate.itch.io/versari" target="_blank" rel="noopener">
-            <span class="game-mark" aria-hidden="true">VR</span>
-            <span class="game-card-copy">
-              <span class="game-meta" data-i18n="onHold">Em pausa · Protótipo jogável</span>
-              <strong>Versari</strong>
-              <span data-i18n="versariCopy">Uma simulação de colônia em pixel art sobre coletar, construir e fazer uma tribo crescer.</span>
-            </span>
-            <span class="game-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="game-card reveal" href="https://versaliate.itch.io/verscalior" target="_blank" rel="noopener">
-            <span class="game-mark game-mark-alt" aria-hidden="true">VC</span>
-            <span class="game-card-copy">
-              <span class="game-meta" data-i18n="onHold">Em pausa · Protótipo jogável</span>
-              <strong>Verscalior</strong>
-              <span data-i18n="verscaliorCopy">Um protótipo tático em tempo real sobre coletar, evoluir e comandar Versats.</span>
-            </span>
-            <span class="game-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section about-section" id="about" aria-labelledby="about-title">
-      <div class="shell about-panel reveal">
-        <p class="kicker" data-i18n="aboutKicker">Sobre a Versaliate</p>
-        <h2 id="about-title" data-i18n="aboutTitle">Um desenvolvedor. Na Suíça.</h2>
-        <p data-i18n="aboutCopy">Versaliate é o selo independente de um desenvolvedor solo na Suíça. Versalox é o projeto principal: um mundo centrado na sobrevivência, em sistemas conectados e na satisfação de progredir. Os protótipos públicos permitem acompanhar esse desenvolvimento jogando.</p>
-        <a class="button button-primary" href="https://versaliate.itch.io/" target="_blank" rel="noopener" data-i18n="visitItch">Visitar a Versaliate no itch.io</a>
-      </div>
+        <a class="vx-goals" href="/pt-br/codex.html#catalog?view=quests&amp;era=8">Objetivos ↗</a></article></div></section>
     </section>
     <section class="paper-section section" id="system-paper" aria-labelledby="paper-title">
     <div class="shell"><div class="vx-lead"><div><p class="kicker">Biblioteca de Versalox · 27 de dezembro de 2026</p>
@@ -306,15 +170,15 @@
          </div></article></div>
     <details class="vx-archive vx-old"><summary>Paper 1.0 · Arquivo de outubro de 2026</summary><div><a href="/assets/papers/versalox-1.0-en-2026-10-11.pdf" hreflang="en">English</a><a href="/assets/papers/versalox-spiel-und-systemreferenz.pdf" hreflang="de">Deutsch</a><a href="/assets/papers/versalox-reference-du-jeu-et-des-systemes.pdf" hreflang="fr">Français</a><a href="/assets/papers/versalox-referencia-del-juego-y-sus-sistemas.pdf" hreflang="es">Español</a><a href="/assets/papers/versalox-referencia-do-jogo-e-dos-sistemas.pdf" hreflang="pt-br">Português (Brasil)</a></div></details>
     </div></section>
-    </main>
+  </main>
 
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>© 2026 Versaliate</span>
-      <span data-i18n="footerLine">Sobreviva. Construa. Avance.</span>
-      <a href="https://versaliate.itch.io/" target="_blank" rel="noopener">itch.io ↗</a>
-    </div>
-  </footer>
+  <footer class="site-footer vx-footer"><div class="shell">
+    <div><a class="vx-brand" href="/pt-br/"><span class="vx-emblem" aria-hidden="true"></span>Versalox</a><small>Um jogo da Versaliate · © 2026</small></div>
+    <div><a href="/pt-br/codex.html">Códice</a><a href="/pt-br/development.html">Desenvolvimento</a><a href="https://versaliate.itch.io/versalox">Protótipo 0.0.2 ↗</a><a href="#">Voltar ao topo ↑</a></div>
+  </div></footer>
   <script src="/language-nav.js" defer></script>
-    <!-- vx-start --><script src="/publication.js" defer></script><!-- vx-end --></body>
+
+    <!-- vx-start --><script src="/publication.js" defer></script><!-- vx-end -->
+  <script src="/script.js" defer></script>
+</body>
 </html>

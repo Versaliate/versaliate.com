@@ -11,7 +11,7 @@
       // Language navigation works even when browser storage is unavailable.
     }
     const anchor = location.hash;
-    const keep = /^#(catalog(\?.*)?|roadmap|era-\d+|veloris|system-paper|codex-library|journey|field-notes|prototype|development|versalox|about)$/.test(anchor);
+    const keep = /^#(catalog(\?.*)?|roadmap|era-\d+|veloris|system-paper|codex-library|journey|field-notes|prototype|development|versalox|top)$/.test(anchor);
     // A station filter uses a translated display name. Keep invariant IDs and remove this filter.
     if (anchor.startsWith('#catalog?')) {
       const query = new URLSearchParams(anchor.slice(9));

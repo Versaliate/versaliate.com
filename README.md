@@ -1,6 +1,6 @@
 # versaliate.com
 
-Official website for Versaliate and its games, with Versalox as the current main project.
+Official Versalox site with a playable Windows prototype, in-game gallery, searchable Codex, development roadmap and four-volume library.
 
 The site is a dependency-free static GitHub Pages project. It supports German, English, French, Spanish and Brazilian Portuguese through dedicated language URLs and a manual language selector.
 
@@ -8,7 +8,7 @@ The site is a dependency-free static GitHub Pages project. It supports German, E
 
 The public Windows prototype remains 0.0.2, single-player Eras 1 and 2. As of 27 December 2026 the internal story reaches Era 8. Eras 9 to 14 describe future plans. LAN co-op is in testing. There is no new game download in this website update.
 
-Landing-page text is rendered directly in each `index.html`, including the English alias. They load `language-nav.js` once for the language selector. The legacy `script.js` translation/animation bundle is not loaded by these static pages. Keep content visible by default in CSS, so a missing script cannot hide entire sections. The header background also works without JavaScript.
+Landing-page text is rendered directly in each `index.html`, including the English alias. They load `language-nav.js` once for the language selector. `script.js` handles the mobile menu, landscapes, prototype walkthrough and item search. Shared navigation and responsive game layouts are in `focus.css`. Keep content visible by default in CSS, so a missing script cannot hide entire sections. The header background also works without JavaScript.
 
 When changing the layout, check desktop and mobile views, language navigation, content visibility and the download button in addition to the automated SEO checks below.
 
@@ -25,7 +25,7 @@ Navigation, language selectors, `hreflang`, Open Graph URLs, structured-data bre
 Run the dependency-free checks with Node.js:
 
 ```sh
-node --test tests/seo.test.cjs
+node --test tests/versalox.test.cjs tests/seo.test.cjs
 ```
 
 The checks cover canonical targets, reciprocal language alternates, sitemap consistency, internal navigation and assets, and content parity for the English aliases. After publishing, inspect the affected URLs in Google Search Console; Google must crawl the updated pages before its canonical selection and reports can change.
